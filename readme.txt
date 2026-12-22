@@ -2,9 +2,9 @@
 Contributors: wpcodefactory, anbinder, karzin, omardabbas, aegkr
 Tags: woocommerce, pdf, invoice, credit note, packing list
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.1
+Stable tag: 3.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -82,6 +82,27 @@ With "Keep issued documents unchanged" on, the PDF stays as it was made. Use "Re
 No. The AI helpers are optional, and nothing is sent until you connect.
 
 == Changelog ==
+
+= 3.0.0 - 22/12/2026 =
+* New - New screens under WPFactory > PDF Invoices: Overview, Documents, Your business, Advanced. The old settings address takes you there.
+* New - Simple and Modern templates with your logo, accent colour and the fields you choose. Custom HTML stays available.
+* New - Live preview of any order next to the settings, before you save.
+* New - Your business details (name, address, VAT ID, registration number, logo, footer) used by every document, with new shortcodes.
+* New - Keep issued documents unchanged: the number and PDF are stored when made; Regenerate makes a new copy with the same number.
+* New - Download link for customers in emails and on the thank-you page, also for guests. My Account downloads by order status.
+* New - Yearly restart of document numbers.
+* New - AI helpers on WPFactory AI credits: Match my brand, Check my invoice, Translate labels. Optional; nothing is sent before you connect.
+* New - Pro: ZUGFeRD / Factur-X and XRechnung / Peppol e-invoices, credit notes for refunds, proforma invoices, payment QR code, document language per order (WPML, Polylang), monthly archive.
+* Improved - New installs get a working invoice right away: made on Processing and Completed and attached to those emails.
+* Fix - Emailed and bulk PDFs are written to a protected folder and removed after use, no longer left in the server's temp folder.
+* Fix - Two orders arriving together can no longer get the same number.
+* Fix - A PDF error no longer stops the page: the email goes out, and the order gets a note with the reason.
+* Fix - Customers can only open documents shown to them in My Account.
+* Fix - Footer text now shows on right-to-left documents.
+* Dev - TCPDF updated to 6.11.4, FPDI to 2.6.12. Requires WordPress 6.4.
+* Dev - New hooks for document types, templates, attachments and screens.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Tested up to: 7.2.
 
 = 2.5.1 - 23/11/2026 =
 * WC tested up to: 11.3.

@@ -3,7 +3,7 @@
  * Plugin Name: PDF Invoices for WooCommerce: Packing Slips, Credit Notes & E-Invoices
  * Plugin URI: https://wpfactory.com/item/pdf-invoicing-for-woocommerce/
  * Description: Add PDF invoices to WooCommerce.
- * Version: 2.5.1
+ * Version: 3.0.0
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * Requires at least: 6.4
@@ -49,7 +49,7 @@ if ( 'pdf-invoicing-for-woocommerce.php' === basename( __FILE__ ) ) {
 /**
  * Plugin version.
  */
-defined( 'ALG_WC_PDF_INVOICING_VERSION' ) || define( 'ALG_WC_PDF_INVOICING_VERSION', '2.5.1' );
+defined( 'ALG_WC_PDF_INVOICING_VERSION' ) || define( 'ALG_WC_PDF_INVOICING_VERSION', '3.0.0' );
 
 /**
  * Plugin file.

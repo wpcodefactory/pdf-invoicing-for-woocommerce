@@ -42,6 +42,8 @@ body.wpf-pdi-screen .wrap.wpf-pdi { margin: 0 0 40px; }
 .wpf-pdi .wpf-pdi-tabs a { display: flex; align-items: center; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 500; white-space: nowrap; flex: none; }
 .wpf-pdi .wpf-pdi-tabs a:hover { background: #EFEADB; color: var(--ink); }
 .wpf-pdi .wpf-pdi-tabs a.on { background: var(--ink); color: #fff; }
+.wpf-pdi .wpf-pdi-tabs a:focus { outline: none; box-shadow: none; }
+.wpf-pdi .wpf-pdi-tabs a:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: -2px; }
 .wpf-pdi > main { padding: 0 20px; max-width: 1220px; }
 @media (max-width: 1180px) { .wpf-pdi .wpf-pdi-top { flex-wrap: wrap; } .wpf-pdi .wpf-pdi-top-left { flex-basis: 100%; } }
 @media (max-width: 782px) { .wpf-pdi .wpf-pdi-top { top: 46px; } .wpf-pdi .wpf-pdi-top-left { flex-wrap: wrap; } }
