@@ -96,9 +96,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing' ) ) :
 			}
 
 			// Load libs.
-			if ( is_admin() ) {
-				require_once plugin_dir_path( ALG_WC_PDF_INVOICING_FILE ) . 'vendor/autoload.php';
-			}
+			require_once plugin_dir_path( ALG_WC_PDF_INVOICING_FILE ) . 'vendor/autoload.php';
 
 			// Declare compatibility with custom order tables for WooCommerce.
 			add_action( 'before_woocommerce_init', array( $this, 'wc_declare_compatibility' ) );
@@ -110,6 +108,9 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing' ) ) :
 
 			// Core.
 			$this->core = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-pdf-invoicing-core.php';
+
+			// 3.x parts (files, screens, templates, AI).
+			require_once plugin_dir_path( __FILE__ ) . 'v3/class-alg-wc-pdf-invoicing-v3.php';
 
 			// Admin.
 			if ( is_admin() ) {
@@ -137,6 +138,9 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing' ) ) :
 					defined( 'K_TCPDF_EXTERNAL_CONFIG' ) || define( 'K_TCPDF_EXTERNAL_CONFIG', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
 					require_once plugin_dir_path( ALG_WC_PDF_INVOICING_FILE ) . 'includes/config/tcpdf_config.php';
 				}
+
+				// Errors become exceptions, so a broken image or font never stops checkout or an email.
+				defined( 'K_TCPDF_THROW_EXCEPTION_ERROR' ) || define( 'K_TCPDF_THROW_EXCEPTION_ERROR', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
 
 				// Lib.
 				require_once plugin_dir_path( ALG_WC_PDF_INVOICING_FILE ) . 'assets/lib/tcpdf/tcpdf.php';

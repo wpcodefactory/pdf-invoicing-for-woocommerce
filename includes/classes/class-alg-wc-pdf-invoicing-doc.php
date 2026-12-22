@@ -63,6 +63,36 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 		public $data;
 
 		/**
+		 * Option values used instead of the saved ones (preview of unsaved settings, visual template page setup).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @var array
+		 */
+		public $overrides = array();
+
+		/**
+		 * Build the PDF from the current data even when a stored file exists (regenerate, preview).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @var bool
+		 */
+		public $force_live = false;
+
+		/**
+		 * Refund this document is about (credit notes). 0 = take it from the data, or the latest refund.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @var int
+		 */
+		public $refund_id = 0;
+
+		/**
 		 * Constructor.
 		 *
 		 * @version 2.0.0
@@ -73,9 +103,10 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 		 */
 		public function __construct( $order_id, $doc_id ) {
 			$this->order_id = $order_id;
-			$this->order    = wc_get_order( $order_id );
+			$order          = wc_get_order( $order_id );
+			$this->order    = ( $order && is_a( $order, 'WC_Order' ) ? $order : false );
 			$this->doc_id   = $doc_id;
-			$data           = $this->order->get_meta( '_alg_wc_pdf_invoicing_data' );
+			$data           = ( $this->order ? $this->order->get_meta( '_alg_wc_pdf_invoicing_data' ) : array() );
 			$this->data     = ( ! empty( $data[ $this->doc_id ] ) ? $data[ $this->doc_id ] : false );
 		}
 
@@ -105,6 +136,12 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 		 * @todo (dev) Also save as a separate order meta, e.g., `_alg_wc_pdf_invoicing_number`, `_alg_wc_pdf_invoicing_date`.
 		 */
 		public function create( $data ) {
+			// Frozen documents keep the number they were issued with (later format changes do not touch it).
+			if ( $this->is_freeze() && empty( $data['number'] ) ) {
+				$this->data     = $data;
+				$data['number'] = $this->get_number();
+			}
+
 			$data_all_docs = $this->order->get_meta( '_alg_wc_pdf_invoicing_data' );
 			if ( empty( $data_all_docs ) ) {
 				$data_all_docs = array();
@@ -113,6 +150,11 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 			$this->order->update_meta_data( '_alg_wc_pdf_invoicing_data', $data_all_docs );
 			$this->order->save();
 			$this->data = $data;
+
+			// Frozen documents: the PDF is made once and stored.
+			if ( $this->is_freeze() ) {
+				$this->store_file();
+			}
 
 			if ( apply_filters( 'alg_wc_pdf_invoicing_add_order_notes', true ) ) {
 				$this->order->add_order_note(
@@ -148,6 +190,8 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 				);
 			}
 
+			$this->delete_stored_file();
+
 			$data_all_docs = $this->order->get_meta( '_alg_wc_pdf_invoicing_data' );
 			if ( empty( $data_all_docs ) ) {
 				$data_all_docs = array();
@@ -158,6 +202,205 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 			$this->data = false;
 
 			do_action( 'alg_wc_pdf_invoicing_doc_removed', $this->order_id, $this );
+		}
+
+		/**
+		 * Is "freeze" on for this document (store the number and the PDF when created)?
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return bool
+		 */
+		public function is_freeze() {
+			return ( 'yes' === $this->get_doc_option( 'freeze' ) );
+		}
+
+		/**
+		 * Folder for stored documents (protected like the temp folder).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return string|false Folder with a trailing slash.
+		 */
+		public static function docs_dir() {
+			$tmp = alg_wc_pdf_invoicing_files()->base_dir(); // Makes and protects the top folder.
+			if ( ! $tmp ) {
+				return false;
+			}
+			$dir = dirname( $tmp ) . '/docs/';
+			if ( ! wp_mkdir_p( $dir ) ) {
+				return false;
+			}
+			if ( ! file_exists( $dir . 'index.php' ) ) {
+				file_put_contents( $dir . 'index.php', "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			}
+			if ( ! file_exists( $dir . '.htaccess' ) ) {
+				file_put_contents( $dir . '.htaccess', "Require all denied\nDeny from all\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			}
+			return $dir;
+		}
+
+		/**
+		 * Stored PDF of this document, if any.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return string|false Absolute path.
+		 */
+		public function get_stored_file() {
+			if ( empty( $this->data['file'] ) || ! is_string( $this->data['file'] ) || false !== strpos( $this->data['file'], '..' ) ) {
+				return false;
+			}
+			$dir = self::docs_dir();
+			if ( ! $dir ) {
+				return false;
+			}
+			$file = $dir . ltrim( $this->data['file'], '/\\' );
+			return ( is_file( $file ) ? $file : false );
+		}
+
+		/**
+		 * Save this document's data into the order meta.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 */
+		protected function save_data() {
+			$data_all_docs = $this->order->get_meta( '_alg_wc_pdf_invoicing_data' );
+			if ( empty( $data_all_docs ) ) {
+				$data_all_docs = array();
+			}
+			$data_all_docs[ $this->doc_id ] = $this->data;
+			$this->order->update_meta_data( '_alg_wc_pdf_invoicing_data', $data_all_docs );
+			$this->order->save();
+		}
+
+		/**
+		 * Make the PDF and store it (frozen documents); replaces an older stored file.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return bool
+		 */
+		public function store_file() {
+			if ( ! $this->is_created() || ! $this->order ) {
+				return false;
+			}
+			$base = self::docs_dir();
+			if ( ! $base ) {
+				return false;
+			}
+			$rel = wp_date( 'Y/m/' ) . wp_generate_password( 20, false ) . '/';
+			if ( ! wp_mkdir_p( $base . $rel ) ) {
+				return false;
+			}
+			$name             = alg_wc_pdf_invoicing_files()->file_name( $this->get_number() );
+			$this->force_live = true;
+			try {
+				$this->get_pdf( 'F', $base . $rel, $name );
+			} catch ( Exception $e ) {
+				alg_wc_pdf_invoicing_files()->log_error( $this, $e->getMessage() );
+			}
+			$this->force_live = false;
+			if ( ! is_file( $base . $rel . $name ) ) {
+				@rmdir( $base . $rel ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+				return false;
+			}
+			$this->delete_stored_file();
+			$this->data['file'] = $rel . $name;
+			$this->save_data();
+			return true;
+		}
+
+		/**
+		 * Build the document again from the current order and settings, keeping its number.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return bool
+		 */
+		public function regenerate() {
+			if ( ! $this->is_created() || ! $this->order ) {
+				return false;
+			}
+			if ( empty( $this->data['number'] ) ) {
+				$this->data['number'] = $this->get_number();
+			}
+			$done = $this->store_file();
+			if ( $done && apply_filters( 'alg_wc_pdf_invoicing_add_order_notes', true ) ) {
+				$this->order->add_order_note(
+					sprintf(
+						/* Translators: %1$s: Document title, %2$s: Document number. */
+						__( '%1$s #%2$s made again from the current order and settings.', 'pdf-invoicing-for-woocommerce' ),
+						$this->get_doc_option( 'admin_title' ),
+						$this->get_number()
+					)
+				);
+			}
+			do_action( 'alg_wc_pdf_invoicing_doc_regenerated', $this->order_id, $this, $done );
+			return $done;
+		}
+
+		/**
+		 * Delete the stored PDF (and its folder).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 */
+		protected function delete_stored_file() {
+			$file = $this->get_stored_file();
+			if ( $file ) {
+				wp_delete_file( $file );
+				@rmdir( dirname( $file ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+			}
+			if ( is_array( $this->data ) ) {
+				unset( $this->data['file'] );
+			}
+		}
+
+		/**
+		 * Send or copy the stored PDF the way TCPDF `Output()` would.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $file Stored file.
+		 * @param string $dest TCPDF destination.
+		 * @param string $path Folder for the file destinations.
+		 * @param string $name File name.
+		 *
+		 * @return string
+		 */
+		protected function output_stored_file( $file, $dest, $path, $name ) {
+			$name = ( '' !== $name ? $name : $this->get_number() . '.pdf' );
+			$dest = strtoupper( (string) $dest );
+			if ( in_array( $dest, array( 'F', 'FI', 'FD' ), true ) ) {
+				copy( $file, $path . $name );
+				if ( 'F' === $dest ) {
+					return '';
+				}
+				$dest = substr( $dest, 1 );
+			}
+			if ( 'S' === $dest || 'E' === $dest ) {
+				$content = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+				return ( 'E' === $dest ? chunk_split( base64_encode( $content ), 76, "\r\n" ) : $content ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+			}
+			$disposition = ( 'D' === $dest ? 'attachment' : 'inline' );
+			if ( ! headers_sent() ) {
+				header( 'Content-Type: application/pdf' );
+				header( 'Cache-Control: private, must-revalidate, post-check=0, pre-check=0, max-age=1' );
+				header( 'Pragma: public' );
+				header( 'Expires: Sat, 26 Jul 1997 05:00:00 GMT' );
+				header( 'Content-Disposition: ' . $disposition . '; filename="' . str_replace( array( '"', "\r", "\n" ), '', basename( $name ) ) . '"' );
+				header( 'Content-Length: ' . filesize( $file ) );
+			}
+			readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
+			return '';
 		}
 
 		/**
@@ -173,10 +416,14 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 		/**
 		 * Get number.
 		 *
-		 * @version 1.0.0
+		 * @version 3.0.0
 		 * @since   1.0.0
 		 */
 		public function get_number() {
+			// Frozen documents keep the number they were issued with.
+			if ( ! empty( $this->data['number'] ) && is_scalar( $this->data['number'] ) ) {
+				return (string) $this->data['number'];
+			}
 			alg_wc_pdf_invoicing()->core->shortcodes->set_prop( 'doc_nr', false );
 			$return = $this->get_doc_option( 'number_format', true );
 			alg_wc_pdf_invoicing()->core->shortcodes->set_prop( 'doc_nr', true );
@@ -224,7 +471,32 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 		 * @return mixed Document option.
 		 */
 		public function get_doc_option( $option_id, $do_shortcode = false ) {
+			if ( array_key_exists( $option_id, $this->overrides ) ) {
+				$value = $this->overrides[ $option_id ];
+				if ( $do_shortcode ) {
+					$value = alg_wc_pdf_invoicing()->core->do_shortcode( $value, $this );
+				}
+				return apply_filters( 'alg_wc_pdf_invoicing_get_doc_option', $value, $this->doc_id, $option_id );
+			}
 			return alg_wc_pdf_invoicing()->core->get_doc_option( $this->doc_id, $option_id, $do_shortcode, $this );
+		}
+
+		/**
+		 * Is the document drawn by a visual template (not the custom HTML)?
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return bool
+		 */
+		public function is_visual() {
+			$template = $this->get_doc_option( 'template' );
+			return (
+				is_string( $template ) &&
+				'custom_html' !== $template &&
+				class_exists( 'Alg_WC_PDF_Invoicing_Template' ) &&
+				Alg_WC_PDF_Invoicing_Template::exists( $template )
+			);
 		}
 
 		/**
@@ -260,6 +532,9 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 		 * @todo (dev) [!] `curl_init()` for `img`: https://github.com/tecnickcom/TCPDF/blob/6.3.2/include/tcpdf_static.php#L1830
 		 */
 		public function get_html() {
+			if ( $this->is_visual() ) {
+				return Alg_WC_PDF_Invoicing_Template::get_html( $this );
+			}
 			return '<meta charset="UTF-8">' .
 				'<style>' . $this->get_doc_option( 'html_style', true ) . '</style>' .
 				apply_filters(
@@ -298,7 +573,80 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 		 * @todo (feature) Custom fonts.
 		 * @todo (dev) `$pdf->setFontSubsetting( true );` (before `$pdf->SetFont()`).
 		 */
-		public function get_pdf( $dest = 'I', $path = '' ) {
+		public function get_pdf_file() {
+			// Frozen documents: the stored file (its name is the document number).
+			if ( ! $this->force_live ) {
+				$stored = $this->get_stored_file();
+				if ( $stored ) {
+					return $stored;
+				}
+			}
+			$dir  = alg_wc_pdf_invoicing_files()->new_temp_dir();
+			$name = alg_wc_pdf_invoicing_files()->file_name( $this->get_number() );
+			if ( ! $dir ) {
+				return false;
+			}
+			try {
+				$this->get_pdf( 'F', $dir, $name );
+			} catch ( Exception $e ) {
+				alg_wc_pdf_invoicing_files()->log_error( $this, $e->getMessage() );
+				return false;
+			}
+			$file = $dir . $name;
+			return ( is_file( $file ) ? $file : false );
+		}
+
+		/**
+		 * Get PDF.
+		 *
+		 * @version 3.0.0
+		 * @since   1.0.0
+		 *
+		 * @param string $dest TCPDF destination.
+		 * @param string $path Folder (with trailing slash) for the file destinations.
+		 * @param string $name File name; the document number plus ".pdf" when empty.
+		 */
+		public function get_pdf( $dest = 'I', $path = '', $name = '' ) {
+			// Frozen documents: send the stored file.
+			if ( ! $this->force_live ) {
+				$stored = $this->get_stored_file();
+				if ( $stored ) {
+					return $this->output_stored_file( $stored, $dest, $path, $name );
+				}
+			}
+
+			// Language to render in (Pro: the order language).
+			$current  = ( function_exists( 'determine_locale' ) ? determine_locale() : get_locale() );
+			$locale   = apply_filters( 'alg_wc_pdf_invoicing_locale', $current, $this );
+			$switched = ( is_string( $locale ) && '' !== $locale && $locale !== $current && function_exists( 'switch_to_locale' ) ? switch_to_locale( $locale ) : false );
+
+			// Visual templates set up the page themselves (no TCPDF header, their own footer and styles).
+			$overrides = $this->overrides;
+			if ( $this->is_visual() ) {
+				$this->overrides = array_merge( $this->overrides, Alg_WC_PDF_Invoicing_Template::option_overrides( $this ) );
+			}
+
+			try {
+				return $this->render_pdf( $dest, $path, $name );
+			} finally {
+				$this->overrides = $overrides;
+				if ( $switched ) {
+					restore_previous_locale();
+				}
+			}
+		}
+
+		/**
+		 * Build the PDF with TCPDF.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $dest TCPDF destination.
+		 * @param string $path Folder (with trailing slash) for the file destinations.
+		 * @param string $name File name; the document number plus ".pdf" when empty.
+		 */
+		protected function render_pdf( $dest = 'I', $path = '', $name = '' ) {
 			// TCPDF class.
 			Alg_WC_PDF_Invoicing::load_tcpdf_lib();
 
@@ -335,7 +683,8 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 				$page_format,
 				true,
 				'UTF-8',
-				false
+				false,
+				apply_filters( 'alg_wc_pdf_invoicing_tcpdf_pdfa', false, $this )
 			);
 
 			alg_wc_pdf_invoicing()->core->pdf = $pdf;
@@ -405,9 +754,12 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 				$pdf->IncludeJS( 'print(true);' );
 			}
 
+			// Last step before output (Pro: QR code, e-invoice data).
+			do_action( 'alg_wc_pdf_invoicing_pdf_before_output', $pdf, $this );
+
 			// Output.
-			$pdf->Output(
-				$path . $this->get_number() . '.pdf',
+			$result = $pdf->Output(
+				$path . ( '' !== $name ? $name : $this->get_number() . '.pdf' ),
 				$dest
 			);
 
@@ -415,6 +767,8 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 			if ( $do_suppress_errors ) {
 				error_reporting( $error_level ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.prevent_path_disclosure_error_reporting, PluginCheck.CodeAnalysis.PHPErrorReporting.DirectErrorReportingCall, WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_error_reporting
 			}
+
+			return $result;
 		}
 	}
 

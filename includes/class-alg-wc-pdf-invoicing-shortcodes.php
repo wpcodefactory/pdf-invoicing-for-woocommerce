@@ -195,6 +195,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Shortcodes' ) ) :
 
 				'order_billing_first_name',
 				'order_billing_last_name',
+				'order_billing_vat_id',
 				'order_checkout_payment_url',
 				'order_details_email',
 				'order_details_table',
@@ -267,6 +268,48 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Shortcodes' ) ) :
 			foreach ( $this->prop_aliases as $prop_alias ) {
 				add_shortcode( $this->shortcode_prefix . $prop_alias, array( $this, 'shortcode_prop_alias' ) );
 			}
+
+			// Business details ("Your business", with WooCommerce fallbacks).
+			foreach ( array( 'business_name', 'business_address', 'business_email', 'business_phone', 'business_vat_id', 'business_reg_no', 'business_logo', 'business_footer' ) as $shortcode ) {
+				add_shortcode( $this->shortcode_prefix . $shortcode, array( $this, 'shortcode_business' ) );
+			}
+		}
+
+		/**
+		 * Business shortcodes: `[business_name]`, `[business_address]`, `[business_email]`, `[business_phone]`,
+		 * `[business_vat_id]`, `[business_reg_no]`, `[business_logo]` (attribute `height` in mm, default 18) and
+		 * `[business_footer]`. Common attributes (`before`, `after`, `find`, `replace` ...) work as in `[prop]`.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array  $atts          Attributes.
+		 * @param string $content       Content.
+		 * @param string $shortcode_tag Shortcode tag.
+		 *
+		 * @return string Shortcode output.
+		 */
+		public function shortcode_business( $atts, $content, $shortcode_tag ) {
+			if ( ! function_exists( 'alg_wc_pdf_invoicing_business' ) ) {
+				return '';
+			}
+			$atts     = ( is_array( $atts ) ? $atts : array() );
+			$key      = substr( substr( $shortcode_tag, strlen( $this->shortcode_prefix ) ), strlen( 'business_' ) );
+			$business = alg_wc_pdf_invoicing_business();
+			if ( 'logo' === $key ) {
+				if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Template' ) ) {
+					return '';
+				}
+				return Alg_WC_PDF_Invoicing_Template::logo_html( $business['logo_id'], ( isset( $atts['height'] ) ? (float) $atts['height'] : 18 ), ( isset( $atts['width'] ) ? (float) $atts['width'] : 60 ) );
+			}
+			if ( ! isset( $business[ $key ] ) ) {
+				return '';
+			}
+			$value = esc_html( $business[ $key ] );
+			if ( 'address' === $key || 'footer' === $key ) {
+				$value = nl2br( $value, false );
+			}
+			return $this->return_prop( $value, $atts );
 		}
 
 		/**
@@ -958,6 +1001,9 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Shortcodes' ) ) :
 
 				case 'order_status':
 					return $this->return_prop( $this->order->get_status(), $atts );
+
+				case 'order_billing_vat_id':
+					return $this->return_prop( esc_html( alg_wc_pdf_invoicing_order_vat_id( $this->order ) ), $atts );
 
 				case 'order_subtotal':
 					return $this->return_prop( $this->order->get_subtotal(), $atts );

@@ -55,6 +55,45 @@ if ( ! function_exists( 'alg_wc_pdf_invoicing_get_default' ) ) {
 			case 'order_bulk_actions':
 				return array( 'download' );
 
+			// 3.x options: every default means "as before" (new installs get their values from the installer).
+			case 'type':
+				return 'custom';
+			case 'template':
+				return 'custom_html';
+			case 'visual':
+				return array(
+					'accent' => '#1F4B7A',
+					'font'   => 'dejavusans',
+					'show'   => array(
+						'logo',
+						'business_address',
+						'business_contact',
+						'business_vat',
+						'billing_address',
+						'shipping_address',
+						'customer_vat',
+						'customer_contact',
+						'sku',
+						'item_meta',
+						'weight',
+						'tax_column',
+						'tax_breakdown',
+						'payment_method',
+						'shipping_method',
+						'customer_note',
+						'footer',
+						'page_numbers',
+					),
+				);
+			case 'freeze':
+				return 'no';
+			case 'my_account_statuses':
+				return array();
+			case 'email_link':
+				return 'no';
+			case 'counter_reset':
+				return 'never';
+
 			// Page Options.
 			case 'page_orientation':
 				return 'P';

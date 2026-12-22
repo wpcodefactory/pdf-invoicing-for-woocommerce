@@ -33,6 +33,65 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_TCPDF' ) ) :
 		public $alg_wc_pdf_invoicing_doc;
 
 		/**
+		 * Relationship of embedded files to the document (`Source` by default; Factur-X needs `Alternative`).
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @var string
+		 */
+		public $alg_wc_pdf_invoicing_af_relationship = 'Source';
+
+		/**
+		 * Embedded files: same as TCPDF 6.11.4, with the AF relationship taken from the property above.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 */
+		protected function _putEmbeddedFiles() { // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore, WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid -- Overrides the TCPDF method of this name.
+			if ( $this->pdfa_mode && 3 !== (int) $this->pdfa_version ) {
+				return;
+			}
+			$relationship = preg_replace( '/[^A-Za-z]/', '', (string) $this->alg_wc_pdf_invoicing_af_relationship );
+			reset( $this->embeddedfiles );
+			foreach ( $this->embeddedfiles as $filename => $filedata ) {
+				$data = false;
+				if ( isset( $filedata['file'] ) && ! empty( $filedata['file'] ) ) {
+					$data = $this->getCachedFileContents( $filedata['file'] );
+				} elseif ( $filedata['content'] && ! empty( $filedata['content'] ) ) {
+					$data = $filedata['content'];
+				}
+				if ( false !== $data ) {
+					$rawsize = strlen( $data );
+					if ( $rawsize > 0 ) {
+						$this->efnames[ $filename ] = $filedata['f'] . ' 0 R';
+						$out                        = $this->_getobj( $filedata['f'] ) . "\n";
+						$out                       .= '<</Type /Filespec /F ' . $this->_datastring( $filename, $filedata['f'] );
+						$out                       .= ' /UF ' . $this->_datastring( $filename, $filedata['f'] );
+						$out                       .= ' /AFRelationship /' . ( '' !== $relationship ? $relationship : 'Source' );
+						$out                       .= ' /EF <</F ' . $filedata['n'] . ' 0 R>> >>';
+						$out                       .= "\n" . 'endobj';
+						$this->_out( $out );
+						$filter = '';
+						if ( $this->compress ) {
+							$data    = gzcompress( $data );
+							$filter .= ' /Filter /FlateDecode';
+						}
+						if ( 3 === (int) $this->pdfa_version ) {
+							$filter .= ' /Subtype /text#2Fxml';
+						}
+						$stream = $this->_getrawstream( $data, $filedata['n'] );
+						$out    = $this->_getobj( $filedata['n'] ) . "\n";
+						$out   .= '<< /Type /EmbeddedFile' . $filter . ' /Length ' . strlen( $stream ) . ' /Params <</Size ' . $rawsize . '>> >>';
+						$out   .= ' stream' . "\n" . $stream . "\n" . 'endstream';
+						$out   .= "\n" . 'endobj';
+						$this->_out( $out );
+					}
+				}
+			}
+		}
+
+		/**
 		 * Header.
 		 *
 		 * @version 1.6.0
@@ -221,7 +280,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_TCPDF' ) ) :
 					$footer_text = str_replace( array( '%page_num%', '%total_pages%' ), array( $this->getAliasNumPage(), $this->getAliasNbPages() ), $footer_text );
 					$footer_text = $this->alg_wc_pdf_invoicing_doc->apply_content_filters( $footer_text );
 					$style       = '<style>' . $this->alg_wc_pdf_invoicing_doc->get_doc_option( 'html_style', true ) . '</style>';
-					$this->writeHTMLCell( 0, 0, $this->x, $this->y, $style . $footer_text, 'T', 0, false, true, $this->alg_wc_pdf_invoicing_doc->get_doc_option( 'footer_text_align' ) );
+					$this->writeHTMLCell( 0, 0, '', $this->y, $style . $footer_text, 'T', 0, false, true, $this->alg_wc_pdf_invoicing_doc->get_doc_option( 'footer_text_align' ) );
 				}
 			}
 

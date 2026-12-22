@@ -41,13 +41,9 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Admin' ) ) :
 				array( $this, 'add_cross_selling_library' )
 			);
 
-			// WC Settings tab as WPFactory submenu item.
-			add_action(
-				'init',
-				array( $this, 'move_wc_settings_tab_to_wpfactory_menu' )
-			);
+			// WC Settings tab as WPFactory submenu item: replaced in 3.0 by the screens in `includes/v3/` (the method is kept).
 
-			// Settings.
+			// Settings (the WooCommerce settings classes stay for code that uses their filters; the tab is hidden).
 			add_filter(
 				'woocommerce_get_settings_pages',
 				array( $this, 'add_woocommerce_settings_tab' )
@@ -393,111 +389,110 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Admin' ) ) :
 		}
 
 		/**
-		 * Get actions.
+		 * Get actions: plain words for the order list column ("column") and the order screen box ("box").
 		 *
-		 * @version 2.5.0
+		 * @version 3.0.0
 		 * @since   1.4.0
 		 *
-		 * @param int $doc_id   The document ID.
-		 * @param int $order_id The order ID.
+		 * @param int    $doc_id   The document ID.
+		 * @param int    $order_id The order ID.
+		 * @param string $context  column or box.
 		 *
 		 * @return string HTML for the actions.
-		 *
-		 * @todo (feature) Customizable icons?
 		 */
-		public function get_actions( $doc_id, $order_id ) {
-			$actions = '';
+		public function get_actions( $doc_id, $order_id, $context = 'column' ) {
+			$actions = array();
+			$title   = wp_strip_all_tags( alg_wc_pdf_invoicing()->core->get_doc_option( $doc_id, 'admin_title' ) );
 
 			$doc = new Alg_WC_PDF_Invoicing_Doc( $order_id, $doc_id );
 			if ( $doc->is_created() ) {
-				// Get URLs (Actions: View, Download, Print, Delete).
+				// URLs (View, Download, Print, Delete).
 				$order_id_url = add_query_arg( array( 'alg-wc-pdf-invoicing-order-id' => $order_id ) );
 				$view_url     = add_query_arg( array( 'alg-wc-pdf-invoicing-view-doc' => $doc_id ), $order_id_url );
 				$download_url = add_query_arg( array( 'alg-wc-pdf-invoicing-pdf-dest' => 'D' ), $view_url );
 				$print_url    = add_query_arg( array( 'alg-wc-pdf-invoicing-print' => true ), $view_url );
-				$delete_url   = add_query_arg( array( 'alg-wc-pdf-invoicing-delete-doc' => $doc_id ), $order_id_url );
-
-				// Add nonce to delete URL.
-				$delete_url = wp_nonce_url(
-					$delete_url,
+				$delete_url   = wp_nonce_url(
+					add_query_arg( array( 'alg-wc-pdf-invoicing-delete-doc' => $doc_id ), $order_id_url ),
 					'alg-wc-pdf-invoicing-delete-doc',
 					'alg-wc-pdf-invoicing-delete-doc-nonce'
 				);
-
-				// Icons.
-				$download_icon = '<span
-					title="' . esc_attr__( 'Download', 'pdf-invoicing-for-woocommerce' ) . '"
-					class="dashicons dashicons-pdf"
-				></span>';
-				$print_icon    = '<span
-					title="' . esc_attr__( 'Print', 'pdf-invoicing-for-woocommerce' ) . '"
-					class="dashicons dashicons-printer"
-				></span>';
-				$delete_icon   = '<span
-					title="' . esc_attr__( 'Delete', 'pdf-invoicing-for-woocommerce' ) . '"
-					class="dashicons dashicons-trash"
-				></span>';
-
-				// Misc.
-				$view_title = __( 'View', 'pdf-invoicing-for-woocommerce' );
-				$delete_msg = __( 'Are you sure?', 'pdf-invoicing-for-woocommerce' );
-
-				// Results.
-				$view     = '<a href="' . esc_url( $view_url ) . '" target="_blank" title="' . esc_attr( $view_title ) . '">' . $doc->get_number() . '</a>';
-				$download = '<a href="' . esc_url( $download_url ) . '">' . $download_icon . '</a>';
-				$print    = (
-					'yes' === get_option( 'alg_wc_pdf_invoicing_use_print_js', 'yes' ) ?
-					'<a href="#" onclick="printJS(\'' . esc_js( $print_url ) . '\'); return false;">' . $print_icon . '</a>' :
-					'<a href="' . esc_url( $print_url ) . '" target="_blank">' . $print_icon . '</a>'
+				$number       = wp_strip_all_tags( (string) $doc->get_number() );
+				$delete_msg   = sprintf(
+					/* Translators: %1$s: Document title, %2$s: Document number. */
+					__( 'Delete %1$s %2$s? The number %2$s will not come back: the next document gets a new number.', 'pdf-invoicing-for-woocommerce' ),
+					$title,
+					$number
 				);
-				$delete   = '<a href="' . esc_url( $delete_url ) . '" onclick="return confirm(\'' . $delete_msg . '\')">' . $delete_icon . '</a>';
 
-				// Final results.
-				$actions = implode( ' ', array( $view, $download, $print, $delete ) );
+				$view  = '<a class="wpf-pdi-num" href="' . esc_url( $view_url ) . '" target="_blank" rel="noopener" title="' . esc_attr__( 'View', 'pdf-invoicing-for-woocommerce' ) . '">' . esc_html( $number ) . '</a>';
+				$links = array(
+					'<a href="' . esc_url( $view_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'View', 'pdf-invoicing-for-woocommerce' ) . '</a>',
+					'<a href="' . esc_url( $download_url ) . '">' . esc_html__( 'Download', 'pdf-invoicing-for-woocommerce' ) . '</a>',
+					(
+						'yes' === get_option( 'alg_wc_pdf_invoicing_use_print_js', 'yes' ) ?
+						'<a href="#" onclick="printJS(\'' . esc_js( $print_url ) . '\'); return false;">' . esc_html__( 'Print', 'pdf-invoicing-for-woocommerce' ) . '</a>' :
+						'<a href="' . esc_url( $print_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Print', 'pdf-invoicing-for-woocommerce' ) . '</a>'
+					),
+				);
+				if (
+					'yes' === alg_wc_pdf_invoicing()->core->get_doc_option( $doc_id, 'freeze' ) &&
+					function_exists( 'alg_wc_pdf_invoicing_regenerate_url' ) &&
+					method_exists( $doc, 'get_stored_file' ) && $doc->get_stored_file()
+				) {
+					$links[] = '<a href="' . esc_url( alg_wc_pdf_invoicing_regenerate_url( $order_id, $doc_id ) ) . '" onclick="return confirm(\'' . esc_js( __( 'Build this document again from the order as it is now? It keeps its number.', 'pdf-invoicing-for-woocommerce' ) ) . '\')">' . esc_html__( 'Regenerate', 'pdf-invoicing-for-woocommerce' ) . '</a>';
+				}
+				if ( 'box' === $context ) {
+					$links[] = '<a class="wpf-pdi-del" href="' . esc_url( $delete_url ) . '" onclick="return confirm(\'' . esc_js( $delete_msg ) . '\')">' . esc_html__( 'Delete', 'pdf-invoicing-for-woocommerce' ) . '</a>';
+				}
+				$actions[] = $view;
+				$actions[] = '<span class="wpf-pdi-links">' . implode( ' ', $links ) . '</span>';
 			} else {
 				// Action: Create.
 				$doc_hooks = alg_wc_pdf_invoicing()->core->get_doc_option( $doc_id, 'hooks' );
 				if ( in_array( 'manual', $doc_hooks, true ) || empty( $doc_hooks ) ) {
-					$create_url  = add_query_arg(
-						array(
-							'alg-wc-pdf-invoicing-create-doc' => $doc_id,
-							'alg-wc-pdf-invoicing-order-id'   => $order_id,
-						)
-					);
-					$create_url  = wp_nonce_url(
-						$create_url,
+					$create_url = wp_nonce_url(
+						add_query_arg(
+							array(
+								'alg-wc-pdf-invoicing-create-doc' => $doc_id,
+								'alg-wc-pdf-invoicing-order-id'   => $order_id,
+							)
+						),
 						'alg-wc-pdf-invoicing-create-doc',
 						'alg-wc-pdf-invoicing-create-doc-nonce'
 					);
-					$create_icon = '<span
-						title="' . esc_attr__( 'Create', 'pdf-invoicing-for-woocommerce' ) . '"
-						class="dashicons dashicons-insert"
-					></span>';
-					$create_msg  = __( 'Are you sure?', 'pdf-invoicing-for-woocommerce' );
-					$actions     = '<a
-						href="' . esc_url( $create_url ) . '"
-						onclick="return confirm(\'' . $create_msg . '\')"
-					>' . $create_icon . '</a>';
+					$create_msg = sprintf(
+						/* Translators: %s: Document title. */
+						__( 'Make the %s now? It gets the next number.', 'pdf-invoicing-for-woocommerce' ),
+						$title
+					);
+					$actions[]  = '<a class="wpf-pdi-make" href="' . esc_url( $create_url ) . '" onclick="return confirm(\'' . esc_js( $create_msg ) . '\')">' .
+						esc_html(
+							sprintf(
+								/* Translators: %s: Document title, e.g. Invoice. */
+								__( 'Make %s', 'pdf-invoicing-for-woocommerce' ),
+								( 'box' === $context ? $title : __( 'now', 'pdf-invoicing-for-woocommerce' ) )
+							)
+						) .
+					'</a>';
+				} elseif ( 'box' === $context ) {
+					$actions[] = '<span class="wpf-pdi-mute">' . esc_html__( 'Made automatically', 'pdf-invoicing-for-woocommerce' ) . '</span>';
 				}
 			}
 
-			return $actions;
+			return '<span class="wpf-pdi-acts">' . implode( ' ', $actions ) . '</span>';
 		}
 
 		/**
 		 * Add order meta box.
 		 *
-		 * @version 2.0.1
+		 * @version 3.0.0
 		 * @since   1.4.0
-		 *
-		 * @todo (feature) Customizable title.
-		 * @todo (feature) Add option to disable this.
 		 */
 		public function add_order_meta_box() {
 			$screen = (
 				(
-					class_exists( '\Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController' ) &&
-					wc_get_container()->get( \Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled()
+					class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) &&
+					\Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled()
 				) ?
 				wc_get_page_screen_id( 'shop-order' ) :
 				'shop_order'
@@ -505,7 +500,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Admin' ) ) :
 
 			add_meta_box(
 				'alg-wc-pdf-invoicing',
-				__( 'PDF Invoicing', 'pdf-invoicing-for-woocommerce' ),
+				__( 'PDF documents', 'pdf-invoicing-for-woocommerce' ),
 				array( $this, 'display_order_meta_box' ),
 				$screen,
 				'side'
@@ -513,14 +508,12 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Admin' ) ) :
 		}
 
 		/**
-		 * Display order meta box.
+		 * Display order meta box (house style, this box only).
 		 *
-		 * @version 2.5.0
+		 * @version 3.0.0
 		 * @since   1.4.0
 		 *
 		 * @param WP_Post|WC_Order $post_or_order Post or order.
-		 *
-		 * @todo (feature) Customizable template
 		 */
 		public function display_order_meta_box( $post_or_order ) {
 			$order = wc_get_order( $post_or_order );
@@ -528,18 +521,22 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Admin' ) ) :
 				return;
 			}
 
-			$data = array();
+			$rows = array();
 			foreach ( alg_wc_pdf_invoicing()->core->get_enabled_docs() as $doc_id ) {
-				$row_data = array(
-					alg_wc_pdf_invoicing()->core->get_doc_option( $doc_id, 'admin_title' ),
-					$this->get_actions( $doc_id, $order->get_id() ),
-				);
-				$data[]   = '<tr><td>' . implode( '</td><td>', $row_data ) . '</td></tr>';
+				$rows[] = '<li><span class="wpf-pdi-doc-title">' . esc_html( wp_strip_all_tags( alg_wc_pdf_invoicing()->core->get_doc_option( $doc_id, 'admin_title' ) ) ) . '</span>' .
+					$this->get_actions( $doc_id, $order->get_id(), 'box' ) . '</li>';
 			}
 
-			echo '<table class="widefat striped"><tbody>' .
-				wp_kses( implode( '', $data ), $this->get_allowed_html() ) .
-			'</tbody></table>';
+			echo '<div class="wpf-pdi wpf-pdi-box">';
+			if ( $rows ) {
+				echo '<ul class="wpf-pdi-box-list">' . wp_kses( implode( '', $rows ), $this->get_allowed_html() ) . '</ul>';
+			} else {
+				echo '<p class="wpf-pdi-mute">' . esc_html__( 'No documents are turned on.', 'pdf-invoicing-for-woocommerce' ) . '</p>';
+			}
+			if ( current_user_can( 'manage_woocommerce' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown
+				echo '<p class="wpf-pdi-box-foot"><a href="' . esc_url( admin_url( 'admin.php?page=alg-wc-pdf-invoicing-documents' ) ) . '">' . esc_html__( 'Document settings', 'pdf-invoicing-for-woocommerce' ) . '</a></p>';
+			}
+			echo '</div>';
 		}
 
 		/**
@@ -579,7 +576,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Admin' ) ) :
 
 			foreach ( alg_wc_pdf_invoicing()->core->get_enabled_docs() as $doc_id ) {
 				if ( 'alg_wc_pdf_invoicing_doc_' . $doc_id === $column ) {
-					echo wp_kses( $this->get_actions( $doc_id, $order->get_id() ), $this->get_allowed_html() );
+					echo '<span class="wpf-pdi wpf-pdi-col">' . wp_kses( $this->get_actions( $doc_id, $order->get_id() ), $this->get_allowed_html() ) . '</span>';
 				}
 			}
 		}
@@ -597,7 +594,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Admin' ) ) :
 		public function action_links( $links ) {
 			$custom_links = array();
 
-			$custom_links[] = '<a href="' . admin_url( 'admin.php?page=wc-settings&tab=alg_wc_pdf_invoicing' ) . '">' .
+			$custom_links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=alg-wc-pdf-invoicing' ) ) . '">' .
 				__( 'Settings', 'pdf-invoicing-for-woocommerce' ) .
 			'</a>';
 

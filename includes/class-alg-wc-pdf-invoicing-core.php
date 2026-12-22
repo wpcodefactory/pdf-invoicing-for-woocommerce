@@ -150,7 +150,10 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Core' ) ) :
 		public function my_account_my_orders_actions( $actions, $order ) {
 			if ( is_object( $order ) && is_a( $order, 'WC_Order' ) ) {
 				foreach ( $this->get_enabled_docs() as $doc_id ) {
-					if ( 'yes' === $this->get_doc_option( $doc_id, 'my_account_orders' ) ) {
+					if (
+						'yes' === $this->get_doc_option( $doc_id, 'my_account_orders' ) &&
+						$this->is_my_account_status( $doc_id, $order )
+					) {
 						if ( ! isset( $order_id ) ) {
 							$order_id = $order->get_id();
 						}
@@ -243,8 +246,8 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Core' ) ) :
 			// Start MySQL transaction.
 			$wpdb->query( 'START TRANSACTION' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching
 
-			// Get current counters.
-			$row = $wpdb->get_row( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", $option ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching
+			// Get current counters, locking the row until the transaction ends (no two orders get the same number).
+			$row = $wpdb->get_row( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1 FOR UPDATE", $option ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching
 
 			// Increase (and serialize) counter.
 			$counters            = (
@@ -252,7 +255,17 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Core' ) ) :
 				maybe_unserialize( $row->option_value ) :
 				array()
 			);
-			$counter             = ( $counters[ $doc_id ] ?? 1 );
+			$counter = ( $counters[ $doc_id ] ?? 1 );
+
+			// Yearly reset: numbering starts again at 1 in a new year (the year is kept beside the counter).
+			if ( 'yearly' === $this->get_doc_option( (int) substr( $doc_id, 4 ), 'counter_reset' ) ) {
+				$year = (int) wp_date( 'Y' );
+				if ( isset( $counters[ $doc_id . '_year' ] ) && (int) $counters[ $doc_id . '_year' ] !== $year ) {
+					$counter = 1;
+				}
+				$counters[ $doc_id . '_year' ] = $year;
+			}
+
 			$counters[ $doc_id ] = $counter + 1;
 			$counters            = maybe_serialize( $counters );
 
@@ -280,6 +293,10 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Core' ) ) :
 
 			// Commit/Rollback MySQL transaction.
 			$wpdb->query( ( $result ? 'COMMIT' : 'ROLLBACK' ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+			// The direct write bypasses the object cache: drop the cached copies so screens and saves read the new value.
+			wp_cache_delete( $option, 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
 
 			return $counter;
 			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery
@@ -309,14 +326,74 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Core' ) ) :
 						}
 						$doc = new Alg_WC_PDF_Invoicing_Doc( $order_id, $doc_id );
 						if ( $doc->is_created() ) {
-							$tmp_dir = trailingslashit( get_temp_dir() );
-							$doc->get_pdf( 'F', $tmp_dir );
-							$attachments[] = $tmp_dir . $doc->get_number() . '.pdf';
+							$file  = $doc->get_pdf_file();
+							$files = ( $file ? array( $file ) : array() );
+							// Extra files per document (Pro: e-invoice XML).
+							$files = apply_filters( 'alg_wc_pdf_invoicing_email_attachments', $files, $doc, $email_id );
+							foreach ( (array) $files as $file ) {
+								if ( $file ) {
+									$attachments[] = $file;
+								}
+							}
 						}
 					}
 				}
 			}
 			return $attachments;
+		}
+
+		/**
+		 * Does the document show for this order status in My Account ("my_account_statuses", empty = any status)?
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param int      $doc_id Document ID.
+		 * @param WC_Order $order  Order.
+		 *
+		 * @return bool
+		 */
+		public function is_my_account_status( $doc_id, $order ) {
+			$statuses = $this->get_doc_option( $doc_id, 'my_account_statuses' );
+			if ( empty( $statuses ) || ! is_array( $statuses ) ) {
+				return true;
+			}
+			$statuses = array_map(
+				function ( $status ) {
+					return ( 'wc-' === substr( $status, 0, 3 ) ? substr( $status, 3 ) : $status );
+				},
+				$statuses
+			);
+			return ( $order && in_array( $order->get_status(), $statuses, true ) );
+		}
+
+		/**
+		 * Guest access: the link carries the order key and the document has "email_link" on.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param int $doc_id   Document ID.
+		 * @param int $order_id Order ID.
+		 *
+		 * @return bool
+		 */
+		public function is_valid_guest_key( $doc_id, $order_id ) {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended
+			if ( empty( $_GET['alg-wc-pdf-invoicing-key'] ) || ! is_string( $_GET['alg-wc-pdf-invoicing-key'] ) ) {
+				return false;
+			}
+			$key = sanitize_text_field( wp_unslash( $_GET['alg-wc-pdf-invoicing-key'] ) );
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+			$order = wc_get_order( $order_id );
+			return (
+				$order &&
+				is_a( $order, 'WC_Order' ) &&
+				'' !== $order->get_order_key() &&
+				hash_equals( $order->get_order_key(), $key ) &&
+				in_array( $doc_id, $this->get_enabled_docs(), true ) &&
+				'yes' === $this->get_doc_option( $doc_id, 'email_link' )
+			);
 		}
 
 		/**
@@ -487,10 +564,36 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Core' ) ) :
 				$doc_id   = intval( $_GET['alg-wc-pdf-invoicing-view-doc'] );
 				$order_id = intval( $_GET['alg-wc-pdf-invoicing-order-id'] );
 
+				// Guest link from an email or the thank-you page: the order key opens that order's document only.
+				$is_guest_key = (
+					! current_user_can( 'manage_woocommerce' ) && // phpcs:ignore WordPress.WP.Capabilities.Unknown
+					$this->is_valid_guest_key( $doc_id, $order_id )
+				);
+
 				// Check user capability.
 				if (
+					! $is_guest_key &&
 					! current_user_can( 'manage_woocommerce' ) && // phpcs:ignore WordPress.WP.Capabilities.Unknown
 					! $this->is_current_user_order( $order_id )
+				) {
+					wp_die(
+						sprintf(
+							/* Translators: %s: Error message. */
+							esc_html__( 'Error: %s', 'pdf-invoicing-for-woocommerce' ),
+							esc_html__( 'Insufficient user capability.', 'pdf-invoicing-for-woocommerce' )
+						)
+					);
+				}
+
+				// Customers only get documents that are on and shown in My Account.
+				if (
+					! $is_guest_key &&
+					! current_user_can( 'manage_woocommerce' ) && // phpcs:ignore WordPress.WP.Capabilities.Unknown
+					(
+						! in_array( $doc_id, $this->get_enabled_docs(), true ) ||
+						'yes' !== $this->get_doc_option( $doc_id, 'my_account_orders' ) ||
+						! $this->is_my_account_status( $doc_id, wc_get_order( $order_id ) )
+					)
 				) {
 					wp_die(
 						sprintf(
@@ -527,13 +630,25 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Core' ) ) :
 					alg_wc_pq()->core->float_stock_amount();
 				}
 
-				// Output.
+				// Output: show in the browser or download, nothing else (no file writes from a URL).
 				$dest = (
 					isset( $_GET['alg-wc-pdf-invoicing-pdf-dest'] ) ?
 					wc_clean( wp_unslash( $_GET['alg-wc-pdf-invoicing-pdf-dest'] ) ) : // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 					'I'
 				);
-				$doc->get_pdf( $dest );
+				if ( ! in_array( $dest, array( 'I', 'D' ), true ) ) {
+					$dest = 'I';
+				}
+				try {
+					$doc->get_pdf( $dest );
+				} catch ( Exception $e ) {
+					alg_wc_pdf_invoicing_files()->log_error( $doc, $e->getMessage() );
+					wp_die(
+						esc_html__( 'This document could not be made. The store owner can see the reason in the order notes.', 'pdf-invoicing-for-woocommerce' ),
+						esc_html__( 'Document not available', 'pdf-invoicing-for-woocommerce' ),
+						array( 'response' => 500 )
+					);
+				}
 
 				die();
 			}
@@ -635,9 +750,10 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Core' ) ) :
 			foreach ( $order_ids as $order_id ) {
 				$doc = new Alg_WC_PDF_Invoicing_Doc( $order_id, $doc_id );
 				if ( $doc->is_created() ) {
-					$tmp_dir = trailingslashit( get_temp_dir() );
-					$doc->get_pdf( 'F', $tmp_dir );
-					$files[] = $tmp_dir . $doc->get_number() . '.pdf';
+					$file = $doc->get_pdf_file();
+					if ( $file ) {
+						$files[] = $file;
+					}
 				}
 			}
 			if ( empty( $files ) ) {
