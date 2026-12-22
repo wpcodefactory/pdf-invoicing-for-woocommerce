@@ -172,7 +172,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 		 * @since   3.0.0
 		 */
 		public function menu() {
-			$title = __( 'PDF Invoices & Packing Slips', 'pdf-invoicing-for-woocommerce' );
+			$title = __( 'PDF Invoices', 'pdf-invoicing-for-woocommerce' );
 			foreach ( self::pages() as $id => $slug ) {
 				add_submenu_page(
 					$this->parent,
@@ -1050,7 +1050,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 			echo '<div class="wrap wpf-pdi">';
 			echo '<header class="wpf-pdi-top"><div class="wpf-pdi-brand">';
 			echo '<img class="brand-mark" src="' . esc_url( plugin_dir_url( ALG_WC_PDF_INVOICING_FILE ) . 'assets/v3/icon.svg' ) . '" width="32" height="32" alt="">';
-			echo '<div><strong>' . esc_html__( 'PDF Invoices & Packing Slips', 'pdf-invoicing-for-woocommerce' ) . '</strong><span>' . esc_html( Alg_WC_PDF_Invoicing_UI::is_locked() ? __( 'for WooCommerce', 'pdf-invoicing-for-woocommerce' ) : __( 'Pro, for WooCommerce', 'pdf-invoicing-for-woocommerce' ) ) . '</span></div></div>';
+			echo '<div><strong>' . esc_html__( 'PDF Invoices', 'pdf-invoicing-for-woocommerce' ) . '</strong><span>' . esc_html( Alg_WC_PDF_Invoicing_UI::is_locked() ? __( 'for WooCommerce', 'pdf-invoicing-for-woocommerce' ) : __( 'Pro, for WooCommerce', 'pdf-invoicing-for-woocommerce' ) ) . '</span></div></div>';
 			do_action( 'alg_wc_pdf_invoicing_header_right', $this );
 			echo '</header>';
 			echo '<nav class="wpf-pdi-tabs" aria-label="' . esc_attr__( 'PDF Invoices sections', 'pdf-invoicing-for-woocommerce' ) . '">';

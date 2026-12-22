@@ -409,6 +409,20 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_AI' ) ) :
 		 */
 		public static function screen_url( $screen, $args = array() ) {
 			if ( class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) && method_exists( 'Alg_WC_PDF_Invoicing_Screens', 'url' ) ) {
+				// The document editor is the "documents" screen with a doc id and a tab.
+				$tabs = array(
+					'document'  => '',
+					'numbering' => 'numbering',
+					'emails'    => 'emails',
+					'template'  => 'template',
+				);
+				if ( isset( $tabs[ $screen ] ) ) {
+					$args = array_merge( array( 'doc' => 0 ), $args );
+					if ( '' !== $tabs[ $screen ] ) {
+						$args['tab'] = $tabs[ $screen ];
+					}
+					$screen = 'documents';
+				}
 				$url = (string) call_user_func( array( 'Alg_WC_PDF_Invoicing_Screens', 'url' ), $screen, $args );
 			} else {
 				$section = array(
@@ -1138,7 +1152,16 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_AI' ) ) :
 			if ( class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) {
 				ob_start();
 				try {
-					$doc  = new Alg_WC_PDF_Invoicing_Doc( $order->get_id(), $doc_id );
+					$doc = new Alg_WC_PDF_Invoicing_Doc( $order->get_id(), $doc_id );
+					if ( ! $doc->is_created() ) {
+						// Not made yet: read it as the preview shows it, with the next number and today's date.
+						$doc->force_live = true;
+						$doc->data       = array(
+							'author' => get_current_user_id(),
+							'id'     => ( class_exists( 'Alg_WC_PDF_Invoicing_Preview' ) ? Alg_WC_PDF_Invoicing_Preview::next_counter( $doc ) : 1 ),
+							'date'   => time(),
+						);
+					}
 					$html = (string) $doc->get_html();
 				} catch ( Throwable $e ) {
 					$html = '';
