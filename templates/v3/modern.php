@@ -13,6 +13,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Alg_WC_PDF_Invoicing_Template::get_html(), so these are local variables.
+
 $alg_tpl  = 'Alg_WC_PDF_Invoicing_Template';
 $alg_biz  = $d['business'];
 $alg_cols = count( $d['addresses'] ) + 1;
