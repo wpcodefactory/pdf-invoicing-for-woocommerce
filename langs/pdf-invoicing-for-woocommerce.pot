@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T11:47:26+00:00\n"
+"POT-Creation-Date: 2026-12-22T12:07:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: pdf-invoicing-for-woocommerce\n"
@@ -531,7 +531,7 @@ msgid "For the %s shortcode."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:458
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:508
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:512
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1796
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1798
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1848
@@ -945,161 +945,168 @@ msgstr ""
 msgid "Open WooCommerce store address"
 msgstr ""
 
+#. translators: 1: fewest credits, 2: most credits.
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:470
+msgid "%1$s to %2$s credit"
+msgid_plural "%1$s to %2$s credits"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %s: number of credits.
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:469
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:473
 msgid "about %s credit"
 msgid_plural "about %s credits"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:482
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:847
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:486
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:851
 msgid "Connect AI Credits"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:502
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:506
 msgid "Working..."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:503
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:507
 msgid "The request failed. Nothing was charged. Try again."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:504
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:508
 msgid "Applied to the preview. Click Save to keep it."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:505
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:509
 msgid "Undo"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:506
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:510
 msgid "Back to your previous look."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:507
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:511
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1790
 msgid "Accent colour"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:509
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:513
 msgid "Layout"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:510
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:514
 msgid "Draft labels filled in below. Check them, then click Save."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:511
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:515
 msgid "Default labels will be used after you click Save."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:512
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:629
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:516
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:633
 msgid "Nothing missing was found. AI can miss things: check with your accountant."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:513
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:641
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:517
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:645
 msgid "Written by AI. These are things an invoice usually needs, not legal advice."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:538
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:542
 msgid "Match my brand"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:539
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:543
 msgid "Picks a colour, font and layout from your logo and store name."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:550
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:554
 msgid "Labels"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:550
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:554
 msgid "Your own"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:551
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:555
 msgid "The words printed on this document. Translate them for customers who read another language, then check them and click Save."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:553
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:557
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1734
 msgid "Language"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:559
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:563
 msgid "Translate labels"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:560
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:564
 msgid "Use default labels"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:587
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:591
 msgid "Document title"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:588
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:592
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:554
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2019
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:99
 msgid "Footer text"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:606
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:609
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:610
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:613
 msgid "Check my invoice"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:607
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:611
 msgid "AI reads your latest invoice and your tax settings and lists what an invoice usually needs in your country, with the setting that fixes it. Customer names, addresses, emails and phone numbers are replaced before anything is sent."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:773
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:777
 msgid "Connect AI Credits first: an administrator connects this site on WPFactory > AI Credits. Nothing was sent."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:792
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:796
 msgid "The AI needed more room than this request allows, so nothing was charged. Try again."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:794
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1293
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1388
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:798
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1297
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1392
 msgid "The AI answer was empty, so nothing was charged. Try again."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:807
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:811
 msgid "WPFactory AI does not run PDF Invoices tasks yet. Nothing was charged. Please try again later."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:850
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:854
 msgid "Buy credits"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:860
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:864
 msgid "This page has expired. Reload it and try again."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:863
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:867
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1047
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2194
 msgid "You cannot use this screen."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1006
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1010
 msgid "The AI answer could not be used, so nothing was charged. Try again."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1033
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1310
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1407
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1037
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1314
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1411
 msgid "Document not found."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1331
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1335
 msgid "Choose a language first."
 msgstr ""
 
