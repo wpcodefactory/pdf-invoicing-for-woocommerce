@@ -1254,13 +1254,15 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 				),
 			);
 			$done       = count( array_filter( wp_list_pluck( $steps, 0 ) ) );
-			echo Alg_WC_PDF_Invoicing_UI::card_open( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* in UI.
+			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_* helpers.
+			echo Alg_WC_PDF_Invoicing_UI::card_open(
 				__( 'Set up', 'pdf-invoicing-for-woocommerce' ),
 				array(
 					/* translators: 1: steps done, 2: all steps. */
 					'head' => Alg_WC_PDF_Invoicing_UI::chip( sprintf( __( '%1$s of %2$s done', 'pdf-invoicing-for-woocommerce' ), number_format_i18n( $done ), number_format_i18n( count( $steps ) ) ), count( $steps ) === $done ? 'ok' : '' ),
 				)
 			);
+			// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<ul class="wpf-pdi-checklist">';
 			foreach ( $steps as $s ) {
 				echo '<li class="' . esc_attr( $s[0] ? 'done' : 'todo' ) . '"><span class="mark" aria-hidden="true"></span><div><a href="' . esc_url( $s[3] ) . '">' . esc_html( $s[1] ) . '</a>' .
@@ -1408,12 +1410,14 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 			wp_nonce_field( 'alg_wc_pdf_invoicing_add_document' );
 			echo '<input type="hidden" name="action" value="alg_wc_pdf_invoicing_add_document">';
 			echo Alg_WC_PDF_Invoicing_UI::card_open( __( 'Add a document', 'pdf-invoicing-for-woocommerce' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo Alg_WC_PDF_Invoicing_UI::row( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_* helpers.
+			echo Alg_WC_PDF_Invoicing_UI::row(
 				__( 'Kind of document', 'pdf-invoicing-for-woocommerce' ),
 				__( 'You can change everything after adding it.', 'pdf-invoicing-for-woocommerce' ),
 				Alg_WC_PDF_Invoicing_UI::select( 'type', self::doc_types(), 'packing_slip', __( 'Kind of document', 'pdf-invoicing-for-woocommerce' ), array( 'id' => 'wpf-pdi-new-type' ) ),
 				'wpf-pdi-new-type'
 			);
+			// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo Alg_WC_PDF_Invoicing_UI::card_close( '<button class="wpf-pdi-btn primary" type="submit">' . esc_html__( 'Add document', 'pdf-invoicing-for-woocommerce' ) . '</button>' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '</form>';
 		}
@@ -1951,6 +1955,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 			echo Alg_WC_PDF_Invoicing_UI::card_open( __( 'Numbering', 'pdf-invoicing-for-woocommerce' ) );
 			echo Alg_WC_PDF_Invoicing_UI::row(
 				__( 'Number format', 'pdf-invoicing-for-woocommerce' ),
+				/* translators: the bracketed parts are shortcodes; keep them as they are. */
 				__( '[doc_counter format="%06d"] is the running number with 6 digits; [doc_formatted_date format="Y"] adds the year.', 'pdf-invoicing-for-woocommerce' ),
 				Alg_WC_PDF_Invoicing_UI::input(
 					self::n( 'number_format' ),

@@ -64,7 +64,8 @@ $alg_w    = (int) floor( 100 / max( 2, $alg_cols ) );
 </table>
 <div style="font-size:12pt;">&nbsp;</div>
 <?php
-echo $alg_tpl::items_table( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_* helpers.
+echo $alg_tpl::items_table(
 	$d,
 	array(
 		'head_bg'     => $d['accent'],
@@ -74,6 +75,7 @@ echo $alg_tpl::items_table( // phpcs:ignore WordPress.Security.EscapeOutput.Outp
 		'zebra'       => $alg_tpl::tint( $d['accent'], 0.95 ),
 	)
 );
+// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 ?>
 <div style="font-size:8pt;">&nbsp;</div>
 <table cellpadding="0" cellspacing="0" style="width:100%;">

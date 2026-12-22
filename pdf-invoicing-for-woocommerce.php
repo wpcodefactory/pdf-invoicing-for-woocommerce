@@ -6,7 +6,7 @@
  * Version: 2.5.1
  * Author: WPFactory
  * Author URI: https://wpfactory.com
- * Requires at least: 4.5
+ * Requires at least: 6.4
  * Requires PHP: 7.4
  * Text Domain: pdf-invoicing-for-woocommerce
  * Domain Path: /langs
