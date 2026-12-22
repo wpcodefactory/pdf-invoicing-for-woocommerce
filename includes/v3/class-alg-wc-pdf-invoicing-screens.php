@@ -1048,11 +1048,13 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 			}
 			$screen = self::current();
 			echo '<div class="wrap wpf-pdi">';
-			echo '<header class="wpf-pdi-top"><div class="wpf-pdi-brand">';
+			echo '<header class="wpf-pdi-top"><div class="wpf-pdi-top-left"><div class="wpf-pdi-brand">';
 			echo '<img class="brand-mark" src="' . esc_url( plugin_dir_url( ALG_WC_PDF_INVOICING_FILE ) . 'assets/v3/icon.svg' ) . '" width="32" height="32" alt="">';
-			echo '<div><strong>' . esc_html__( 'PDF Invoices', 'pdf-invoicing-for-woocommerce' ) . '</strong><span>' . esc_html( Alg_WC_PDF_Invoicing_UI::is_locked() ? __( 'for WooCommerce', 'pdf-invoicing-for-woocommerce' ) : __( 'Pro, for WooCommerce', 'pdf-invoicing-for-woocommerce' ) ) . '</span></div></div>';
-			do_action( 'alg_wc_pdf_invoicing_header_right', $this );
-			echo '</header>';
+			echo '<strong>' . esc_html__( 'PDF Invoices', 'pdf-invoicing-for-woocommerce' ) . '</strong>';
+			if ( ! Alg_WC_PDF_Invoicing_UI::is_locked() ) {
+				echo '<span class="wpf-pdi-edition">' . esc_html__( 'Pro', 'pdf-invoicing-for-woocommerce' ) . '</span>';
+			}
+			echo '</div>';
 			echo '<nav class="wpf-pdi-tabs" aria-label="' . esc_attr__( 'PDF Invoices sections', 'pdf-invoicing-for-woocommerce' ) . '">';
 			foreach ( $this->labels() as $id => $label ) {
 				printf(
@@ -1063,9 +1065,11 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 					esc_html( $label )
 				);
 			}
-			echo '</nav><hr class="wp-header-end">';
-			$this->flash();
+			echo '</nav></div><div class="wpf-pdi-top-right">';
+			do_action( 'alg_wc_pdf_invoicing_header_right', $this );
+			echo '</div></header><hr class="wp-header-end">';
 			echo '<main>';
+			$this->flash();
 			switch ( $screen ) {
 				case 'documents':
 					$doc = isset( $_GET['doc'] ) ? absint( $_GET['doc'] ) : -1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- screen choice only.

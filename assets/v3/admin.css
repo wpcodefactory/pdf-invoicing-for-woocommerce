@@ -20,8 +20,7 @@ body.wpf-pdi-screen #wpbody-content > .update-nag { display: none; }
 	color: var(--ink);
 	font-size: 14px;
 	line-height: 1.5;
-	max-width: 1180px;
-	margin: 0 20px 40px 0;
+	margin: 0 0 40px;
 }
 .wpf-pdi [hidden] { display: none !important; }
 .wpf-pdi *, .wpf-pdi *::before, .wpf-pdi *::after { box-sizing: border-box; }
@@ -29,15 +28,24 @@ body.wpf-pdi-screen #wpbody-content > .update-nag { display: none; }
 .wpf-pdi a:focus, .wpf-pdi button:focus, .wpf-pdi input:focus, .wpf-pdi select:focus { outline: 2px solid var(--blue-ink); outline-offset: 2px; box-shadow: none; }
 
 /* Top bar and tabs */
-.wpf-pdi .wpf-pdi-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 10px; flex-wrap: wrap; }
-.wpf-pdi .wpf-pdi-brand { display: flex; align-items: center; gap: 10px; }
-.wpf-pdi .brand-mark { width: 32px; height: 32px; display: block; }
-.wpf-pdi .wpf-pdi-brand strong { display: block; font-size: 16px; line-height: 1.2; }
-.wpf-pdi .wpf-pdi-brand span { display: block; color: var(--muted); font-size: 12px; }
-.wpf-pdi .wpf-pdi-tabs { display: flex; gap: 4px; box-shadow: inset 0 -1px 0 var(--line); overflow-x: auto; overflow-y: hidden; margin-bottom: 18px; scrollbar-width: thin; }
-.wpf-pdi .wpf-pdi-tabs a { display: inline-block; padding: 10px 14px; text-decoration: none; color: var(--muted); font-weight: 600; white-space: nowrap; border-bottom: 2px solid transparent; }
-.wpf-pdi .wpf-pdi-tabs a:hover { color: var(--ink); }
-.wpf-pdi .wpf-pdi-tabs a.on { color: var(--ink); border-bottom-color: var(--ink); }
+/* Top bar: one white bar with the logo, the screens as pills and the AI credits, as in the other WPFactory plugins. */
+body.wpf-pdi-screen #wpcontent { padding-left: 0; }
+body.wpf-pdi-screen .wrap.wpf-pdi { margin: 0 0 40px; }
+.wpf-pdi .wpf-pdi-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 20px; margin: 0 0 24px; position: sticky; top: 32px; z-index: 50; min-width: 0; }
+.wpf-pdi .wpf-pdi-top-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 auto; }
+.wpf-pdi .wpf-pdi-top-right { display: flex; align-items: center; gap: 8px; flex: none; }
+.wpf-pdi .wpf-pdi-brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; flex: none; }
+.wpf-pdi .brand-mark { width: 32px; height: 32px; display: block; border-radius: 8px; }
+.wpf-pdi .wpf-pdi-brand strong { font-size: 15px; font-weight: 700; line-height: 1.2; }
+.wpf-pdi .wpf-pdi-edition { font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid #D6CFBA; border-radius: 6px; padding: 1px 6px; line-height: 1.4; }
+.wpf-pdi .wpf-pdi-tabs { display: flex; gap: 2px; align-items: center; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+.wpf-pdi .wpf-pdi-tabs a { display: flex; align-items: center; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 500; white-space: nowrap; flex: none; }
+.wpf-pdi .wpf-pdi-tabs a:hover { background: #EFEADB; color: var(--ink); }
+.wpf-pdi .wpf-pdi-tabs a.on { background: var(--ink); color: #fff; }
+.wpf-pdi > main { padding: 0 20px; max-width: 1220px; }
+@media (max-width: 1180px) { .wpf-pdi .wpf-pdi-top { flex-wrap: wrap; } .wpf-pdi .wpf-pdi-top-left { flex-basis: 100%; } }
+@media (max-width: 782px) { .wpf-pdi .wpf-pdi-top { top: 46px; } .wpf-pdi .wpf-pdi-top-left { flex-wrap: wrap; } }
+@media (max-width: 600px) { .wpf-pdi .wpf-pdi-top { position: static; } }
 .wpf-pdi hr.wp-header-end { display: none; }
 
 /* Page head */
@@ -173,7 +181,6 @@ body.wpf-pdi-screen #wpbody-content > .update-nag { display: none; }
 }
 
 /* AI */
-.wpf-pdi .wpf-pdi-top { flex-wrap: wrap; }
 .wpf-pdi .wpf-pdi-pill a { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 13px; }
 .wpf-pdi .wpf-pdi-btn.wpf-pdi-ai { gap: 6px; }
 .wpf-pdi .wpf-pdi-spark { color: var(--blue-ink); flex: none; }
