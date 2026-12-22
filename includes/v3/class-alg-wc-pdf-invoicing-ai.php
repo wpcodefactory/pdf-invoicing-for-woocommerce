@@ -606,7 +606,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_AI' ) ) :
 			echo '<section class="wpf-pdi-card wpf-pdi-ai-card" data-pdi-ai-tool="check"><div class="wpf-pdi-card-head"><h2>' . wp_kses( self::icon(), self::icon_html() ) . ' ' . esc_html__( 'Check my invoice', 'pdf-invoicing-for-woocommerce' ) . '</h2></div><div class="wpf-pdi-card-body">';
 			echo '<p>' . esc_html__( 'AI reads your latest invoice and your tax settings and lists what an invoice usually needs in your country, with the setting that fixes it. Customer names, addresses, emails and phone numbers are replaced before anything is sent.', 'pdf-invoicing-for-woocommerce' ) . '</p>';
 			echo '<div class="wpf-pdi-ai-row">';
-			self::button( 'check', __( 'Check my invoice', 'pdf-invoicing-for-woocommerce' ), 4, $doc_id );
+			self::button( 'check', __( 'Check my invoice', 'pdf-invoicing-for-woocommerce' ), 12, $doc_id );
 			echo '</div><div class="wpf-pdi-ai-out" data-pdi-ai-out="check" aria-live="polite">';
 			$saved = get_transient( 'alg_wc_pdf_invoicing_ai_check_' . get_current_user_id() );
 			if ( is_array( $saved ) && isset( $saved['findings'] ) ) {

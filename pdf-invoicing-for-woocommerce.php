@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: PDF Invoices & Packing Slips Generator for WooCommerce
+ * Plugin Name: PDF Invoices for WooCommerce: Packing Slips, Credit Notes & E-Invoices
  * Plugin URI: https://wpfactory.com/item/pdf-invoicing-for-woocommerce/
  * Description: Add PDF invoices to WooCommerce.
  * Version: 2.5.1

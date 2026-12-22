@@ -268,7 +268,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Admin' ) ) :
 				array(
 					'wc_settings_tab_id' => 'alg_wc_pdf_invoicing',
 					'menu_title'         => __( 'PDF Invoicing', 'pdf-invoicing-for-woocommerce' ),
-					'page_title'         => __( 'PDF Invoices & Packing Slips Generator for WooCommerce', 'pdf-invoicing-for-woocommerce' ),
+					'page_title'         => __( 'PDF Invoices for WooCommerce: Packing Slips, Credit Notes & E-Invoices', 'pdf-invoicing-for-woocommerce' ),
 					'plugin_icon'        => array(
 						'get_url_method'    => 'wporg_plugins_api',
 						'wporg_plugin_slug' => 'pdf-invoicing-for-woocommerce',

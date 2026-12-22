@@ -1,4 +1,4 @@
-=== PDF Invoices & Packing Slips Generator for WooCommerce ===
+=== PDF Invoices for WooCommerce: Packing Slips, Credit Notes & E-Invoices ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas, aegkr
 Tags: woocommerce, pdf, invoice, credit note, packing list
 Requires at least: 6.4
@@ -12,7 +12,7 @@ Good-looking PDF invoices and packing slips, attached to WooCommerce emails and 
 
 == Description ==
 
-**PDF Invoices & Packing Slips Generator for WooCommerce** makes invoices and packing slips from your orders, attaches them to the WooCommerce emails and lets customers download them. Fill in your business details once, pick a template, and see the result next to your settings before you save.
+**PDF Invoices for WooCommerce** makes invoices and packing slips from your orders, attaches them to the WooCommerce emails and lets customers download them. Fill in your business details once, pick a template, and see the result next to your settings before you save.
 
 ### Main features ###
 
