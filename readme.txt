@@ -8,38 +8,78 @@ Stable tag: 2.5.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Add PDF invoices to WooCommerce.
+Good-looking PDF invoices and packing slips, attached to WooCommerce emails and ready in two minutes, with a live preview.
 
 == Description ==
 
-**PDF Invoicing for WooCommerce** plugin lets you add various PDF documents, e.g., invoices, packing slips, credit notes etc. to WooCommerce.
+**PDF Invoices & Packing Slips Generator for WooCommerce** makes invoices and packing slips from your orders, attaches them to the WooCommerce emails and lets customers download them. Fill in your business details once, pick a template, and see the result next to your settings before you save.
 
-### &#9989; Main Features ###
+### Main features ###
 
-* **Create** PDF documents **manually** or **automatically** (e.g., on new order; on order status change).
-* Add PDF documents to **email attachments**.
-* Add PDF documents to **My account > Orders**.
-* Customize PDF documents **number format** (e.g., sequential; date based etc.).
-* Customize PDF documents **page** orientation, format, margins.
-* Set PDF documents **header** image, title, text etc.
-* Set PDF documents **footer** text etc.
-* Set PDF documents **content** style and text with our shortcodes.
-* And more...
+* **Ready templates**: Simple and Modern, with your logo, accent colour and the fields you choose. Or write your own HTML with our shortcodes.
+* **Live preview** of any order while you change the settings.
+* **Your business** details (name, address, VAT ID, registration number, logo, footer) in one place, used by every document.
+* **Automatic or by hand**: make documents when an order is placed, paid or changes status, or from the order screen.
+* **Email attachments** for any WooCommerce email, and a download link in customer emails that also works for guests.
+* **My Account** downloads, by order status.
+* **Numbering** with your own format, an optional yearly restart, and a lock so two orders never get the same number.
+* **Keep issued documents unchanged**: the number and the PDF are stored when the document is made; "Regenerate" makes a new copy with the same number.
+* **Every language**: DejaVu Sans prints Greek, Cyrillic and other letters; right-to-left layout.
+* **AI helpers** (WPFactory AI credits, optional): match the template to your brand, check your invoice for missing legal details, translate the labels.
+* Bulk download or print for many orders at once. HPOS compatible.
 
-### &#128472; Feedback ###
+### Pro ###
+
+[PDF Invoices Pro](https://wpfactory.com/item/pdf-invoicing-for-woocommerce/) adds:
+
+* **E-invoices**: ZUGFeRD / Factur-X (PDF/A-3 with the XML inside) and XRechnung / Peppol UBL, for the German, French and Belgian rules.
+* **Credit notes** for refunds, with their own numbers, and **proforma invoices**.
+* **Payment QR code** (SEPA) or an order link QR on the invoice.
+* **Document language per order** with WPML or Polylang.
+* **Monthly archive**: a ZIP of last month's documents for your accountant, by email if you like.
+
+### Feedback ###
 
 * We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
 * [Visit plugin site](https://wpfactory.com/item/pdf-invoicing-for-woocommerce/).
 
-### &#8505; More ###
+== External services ==
 
-* The plugin is **"High-Performance Order Storage (HPOS)"** compatible.
+This plugin can use WPFactory AI (https://ai.wpfactory.com), a service by WPFactory, for its AI features, paid with WPFactory credits. Nothing is sent until a site administrator connects the site on the AI Credits screen with an email address and a 6-digit code sent to it. When connecting, the site address and that email address are sent. After that, the text of each AI request the plugin makes is sent when a user starts it; WPFactory AI passes it to Anthropic, its AI provider, to produce the answer. WPFactory AI keeps only numbers about each request (tokens, credits, time), never its content. Terms: https://wpfactory.com/terms-conditions/#wpfactory-ai Privacy: https://wpfactory.com/privacy-policy/#wpfactory-ai
+
+For this plugin, an AI request contains your store name and logo ("Match my brand"), your store country, currency, tax settings and the text of one invoice with the customer's name, email, phone and address replaced by placeholders ("Check my invoice"), or the label words of a document ("Translate labels"). It never contains customer names, emails or addresses.
 
 == Installation ==
 
-1. Upload the entire plugin folder to the `/wp-content/plugins/` directory.
+1. Upload the entire plugin folder to the `/wp-content/plugins/` directory, or install it from "Plugins > Add New".
 2. Activate the plugin through the "Plugins" menu in WordPress.
-3. Start by visiting plugin settings at "WPFactory > PDF Invoicing".
+3. Open "WPFactory > PDF Invoices", fill in "Your business" and check the invoice preview.
+
+== Frequently Asked Questions ==
+
+= I updated from version 2. Did anything change for my invoices? =
+
+No. Your documents, numbers, templates, emails and My Account buttons stay as they were. The settings moved from "WooCommerce > Settings > PDF Invoicing" to "WPFactory > PDF Invoices"; the old address takes you there. The new templates and options are there for you to switch on.
+
+= Can I use my own design? =
+
+Yes. Choose "Custom HTML (advanced)" as the template and write the header, content and footer with our shortcodes, as in version 2.
+
+= Do customers get the invoice by email? =
+
+Choose the emails on the document's "Emails and downloads" tab. You can also add a download link to customer emails, which works for guests too.
+
+= My invoice shows strange characters instead of letters. =
+
+Choose the font "DejaVu Sans (all languages)" on the Template tab. It prints Greek, Cyrillic and many other alphabets.
+
+= Can I change an invoice after it was sent? =
+
+With "Keep issued documents unchanged" on, the PDF stays as it was made. Use "Regenerate" on the order to make a new copy with the same number.
+
+= Do I need AI credits? =
+
+No. The AI helpers are optional, and nothing is sent until you connect.
 
 == Changelog ==
 
@@ -181,7 +221,7 @@ Add PDF invoices to WooCommerce.
 * Tested up to: 6.4.
 
 = 2.0.0 - 26/09/2023 =
-* Dev – "High-Performance Order Storage (HPOS)" compatibility.
+* Dev - "High-Performance Order Storage (HPOS)" compatibility.
 * Dev - Admin settings descriptions updated.
 * Dev - Minor code refactoring.
 
