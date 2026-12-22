@@ -647,7 +647,13 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_AI' ) ) :
 				echo '<p>' . esc_html__( 'Nothing missing was found. AI can miss things: check with your accountant.', 'pdf-invoicing-for-woocommerce' ) . '</p>';
 			} else {
 				echo '<ul class="wpf-pdi-ai-findings">';
+				$links = self::setting_links( isset( $result['doc_id'] ) ? (int) $result['doc_id'] : 0 );
 				foreach ( $result['findings'] as $f ) {
+					// Build the link again from the setting, so a saved answer always points to the current screens.
+					if ( isset( $f['setting'] ) && isset( $links[ $f['setting'] ] ) ) {
+						$f['link']       = (string) $links[ $f['setting'] ][1];
+						$f['link_label'] = (string) $links[ $f['setting'] ][0];
+					}
 					echo '<li><strong>' . esc_html( $f['title'] ) . '</strong> ' . esc_html( $f['why'] );
 					if ( '' !== $f['link'] ) {
 						echo ' <a href="' . esc_url( $f['link'] ) . '">' . esc_html( $f['link_label'] ) . '</a>';
@@ -1322,6 +1328,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_AI' ) ) :
 			$result = array(
 				'summary'  => $summary,
 				'findings' => $findings,
+				'doc_id'   => (int) $doc_id,
 			);
 			set_transient( 'alg_wc_pdf_invoicing_ai_check_' . get_current_user_id(), $result, DAY_IN_SECONDS );
 			return $result;
