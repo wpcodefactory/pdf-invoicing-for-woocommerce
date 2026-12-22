@@ -59,7 +59,7 @@ body.wpf-pdi-screen .wrap.wpf-pdi { margin: 0 0 40px; }
 .wpf-pdi .wpf-pdi-card-head h2 { font-size: 16px; margin: 0; color: var(--ink); }
 .wpf-pdi .wpf-pdi-card-body { padding: 12px 22px 18px; }
 .wpf-pdi .wpf-pdi-card-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 22px 20px; border-top: 1px solid var(--line); }
-.wpf-pdi .wpf-pdi-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.wpf-pdi .wpf-pdi-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 18px; align-items: start; }
 .wpf-pdi .wpf-pdi-grid > .wpf-pdi-card:only-child { grid-column: 1 / -1; }
 
 /* Buttons: primary, secondary, text, danger */
