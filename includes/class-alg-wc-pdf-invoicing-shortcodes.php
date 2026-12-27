@@ -525,7 +525,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Shortcodes' ) ) :
 					)
 				) ?
 				'' :
-				wp_kses_post( do_shortcode( $content ) )
+				alg_wc_pdf_invoicing_kses( do_shortcode( $content ) )
 			);
 		}
 
@@ -608,7 +608,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Shortcodes' ) ) :
 		 * @return string HTML paragraph.
 		 */
 		public function shortcode_paragraph( $atts, $content = '' ) {
-			return wp_kses_post( '<p>' . do_shortcode( $content ) . '</p>' );
+			return alg_wc_pdf_invoicing_kses( '<p>' . do_shortcode( $content ) . '</p>' );
 		}
 
 		/**
@@ -652,17 +652,17 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Shortcodes' ) ) :
 
 			switch ( $atts['operator'] ) {
 				case 'equal':
-					return ( $value1 == $value2 ? wp_kses_post( do_shortcode( $content ) ) : '' ); // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual
+					return ( $value1 == $value2 ? alg_wc_pdf_invoicing_kses( do_shortcode( $content ) ) : '' ); // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual
 				case 'not_equal':
-					return ( $value1 != $value2 ? wp_kses_post( do_shortcode( $content ) ) : '' ); // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual
+					return ( $value1 != $value2 ? alg_wc_pdf_invoicing_kses( do_shortcode( $content ) ) : '' ); // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual
 				case 'less':
-					return ( $value1 < $value2 ? wp_kses_post( do_shortcode( $content ) ) : '' );
+					return ( $value1 < $value2 ? alg_wc_pdf_invoicing_kses( do_shortcode( $content ) ) : '' );
 				case 'less_or_equal':
-					return ( $value1 <= $value2 ? wp_kses_post( do_shortcode( $content ) ) : '' );
+					return ( $value1 <= $value2 ? alg_wc_pdf_invoicing_kses( do_shortcode( $content ) ) : '' );
 				case 'greater':
-					return ( $value1 > $value2 ? wp_kses_post( do_shortcode( $content ) ) : '' );
+					return ( $value1 > $value2 ? alg_wc_pdf_invoicing_kses( do_shortcode( $content ) ) : '' );
 				case 'greater_or_equal':
-					return ( $value1 >= $value2 ? wp_kses_post( do_shortcode( $content ) ) : '' );
+					return ( $value1 >= $value2 ? alg_wc_pdf_invoicing_kses( do_shortcode( $content ) ) : '' );
 			}
 
 			return '';
@@ -734,7 +734,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Shortcodes' ) ) :
 			// Result.
 			return (
 				'' !== $output ?
-				wp_kses_post(
+				alg_wc_pdf_invoicing_kses(
 					( $atts['before'] ?? '' ) .
 					$output .
 					( $atts['after'] ?? '' )
@@ -781,7 +781,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Shortcodes' ) ) :
 
 			return (
 				'' !== $output ?
-				wp_kses_post(
+				alg_wc_pdf_invoicing_kses(
 					( $atts['before'] ?? '' ) .
 					$output .
 					( $atts['after'] ?? '' )

@@ -325,3 +325,44 @@ if ( ! function_exists( 'alg_wc_pdf_invoicing_number_to_words_lt' ) ) {
 		// phpcs:enable WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase
 	}
 }
+
+if ( ! function_exists( 'alg_wc_pdf_invoicing_kses' ) ) {
+	/**
+	 * Clean document HTML: the post HTML plus the PDF-only tags TCPDF reads (page breaks, checkboxes, TCPDF method tags).
+	 *
+	 * @version 3.0.1
+	 * @since   3.0.1
+	 *
+	 * @param string $html HTML.
+	 *
+	 * @return string
+	 */
+	function alg_wc_pdf_invoicing_kses( $html ) {
+		static $allowed = null;
+		if ( null === $allowed ) {
+			$allowed = wp_kses_allowed_html( 'post' );
+			$allowed['br'] = array_merge( ( isset( $allowed['br'] ) && is_array( $allowed['br'] ) ? $allowed['br'] : array() ), array( 'pagebreak' => true ) );
+			$allowed['input'] = array(
+				'type'     => true,
+				'name'     => true,
+				'value'    => true,
+				'checked'  => true,
+				'readonly' => true,
+				'disabled' => true,
+				'size'     => true,
+			);
+			$allowed['tcpdf'] = array(
+				'method' => true,
+				'params' => true,
+				'data'   => true,
+			);
+			/**
+			 * Tags allowed in document HTML.
+			 *
+			 * @param array $allowed Allowed tags (wp_kses format).
+			 */
+			$allowed = apply_filters( 'alg_wc_pdf_invoicing_kses_allowed', $allowed );
+		}
+		return wp_kses( (string) $html, $allowed );
+	}
+}

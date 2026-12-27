@@ -347,6 +347,37 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 		}
 
 		/**
+		 * TCPDF 6.7+ runs a `<tcpdf>` tag only with a signed `data` attribute: turn `<tcpdf method="AddPage" />`
+		 * (and an optional JSON `params` list) into that. TCPDF still runs only the methods listed in
+		 * "Allowed TCPDF methods", and only when "TCPDF methods in HTML" is on.
+		 *
+		 * @version 3.0.1
+		 * @since   3.0.1
+		 *
+		 * @param string $html HTML.
+		 * @param TCPDF  $pdf  PDF.
+		 *
+		 * @return string
+		 */
+		public static function sign_tcpdf_tags( $html, $pdf ) {
+			if ( ! defined( 'K_TCPDF_CALLS_IN_HTML' ) || ! K_TCPDF_CALLS_IN_HTML || false === stripos( (string) $html, '<tcpdf' ) || ! is_callable( array( $pdf, 'serializeTCPDFtag' ) ) ) {
+				return $html;
+			}
+			return preg_replace_callback(
+				'/<tcpdf\s+method\s*=\s*["\']([A-Za-z0-9_]+)["\'](?:\s+params\s*=\s*["\']([^"\']*)["\'])?\s*\/?>(?:\s*<\/tcpdf>)?/i',
+				function ( $m ) use ( $pdf ) {
+					$params = array();
+					if ( ! empty( $m[2] ) ) {
+						$decoded = json_decode( html_entity_decode( $m[2], ENT_QUOTES ), true );
+						$params  = ( is_array( $decoded ) ? array_values( $decoded ) : array() );
+					}
+					return '<tcpdf data="' . esc_attr( $pdf->serializeTCPDFtag( $m[1], $params ) ) . '" />';
+				},
+				(string) $html
+			);
+		}
+
+		/**
 		 * Delete the stored PDF (and its folder).
 		 *
 		 * @version 3.0.0
@@ -741,7 +772,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Doc' ) ) :
 			// Content.
 			$pdf->AddPage();
 			$pdf->writeHTML(
-				$this->get_html(),
+				self::sign_tcpdf_tags( $this->get_html(), $pdf ),
 				true,
 				false,
 				true,

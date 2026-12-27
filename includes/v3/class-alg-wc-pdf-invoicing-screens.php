@@ -740,7 +740,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 					$value = ( '1' === $raw || 'yes' === $raw ) ? 'yes' : 'no';
 					break;
 				case 'textarea':
-					$value = wp_kses_post( trim( (string) $raw ) );
+					$value = alg_wc_pdf_invoicing_kses( trim( (string) $raw ) );
 					break;
 				case 'multiselect':
 					$value = array_values( array_filter( array_map( 'wc_clean', (array) $raw ), 'strlen' ) );
@@ -768,7 +768,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 			}
 			if ( ! empty( $f['sanitize'] ) ) {
 				if ( 'textarea' === $f['sanitize'] ) {
-					$value = wp_kses_post( trim( (string) $raw ) );
+					$value = alg_wc_pdf_invoicing_kses( trim( (string) $raw ) );
 				} elseif ( function_exists( $f['sanitize'] ) ) {
 					$func  = $f['sanitize'];
 					$value = $func( $raw );
@@ -1899,10 +1899,34 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 			echo Alg_WC_PDF_Invoicing_UI::card_close();
 			echo Alg_WC_PDF_Invoicing_UI::card_open( __( 'What to show', 'pdf-invoicing-for-woocommerce' ) );
 			echo '<input type="hidden" name="' . esc_attr( self::n( 'visual' ) . '[show][]' ) . '" value="">';
-			echo Alg_WC_PDF_Invoicing_UI::checks( self::n( 'visual' ) . '[show]', self::template_fields(), (array) $visual['show'] );
-			echo $this->pro_row( $doc_id, 'qr', __( 'Payment QR code', 'pdf-invoicing-for-woocommerce' ), __( 'A QR code customers scan to pay by bank transfer (EPC / GiroCode).', 'pdf-invoicing-for-woocommerce' ), 'switch', array(), 'no' );
+			$show_list = (array) $visual['show'];
+			$qr_in_list = isset( self::template_fields()['qr'] );
+			// One QR control per look: in the ready looks it is the "QR code" box (on when the older QR switch was on).
+			if ( $qr_in_list && ! in_array( 'qr', $show_list, true ) && 'yes' === apply_filters( 'alg_wc_pdf_invoicing_pro_field_value', 'no', $doc_id, 'qr' ) ) {
+				$show_list[] = 'qr';
+			}
+			echo Alg_WC_PDF_Invoicing_UI::checks( self::n( 'visual' ) . '[show]', self::template_fields(), $show_list );
 			echo Alg_WC_PDF_Invoicing_UI::card_close();
 			echo '</div>';
+
+			// QR code (both looks): the switch is the control for Custom HTML, the content choice is for both.
+			echo Alg_WC_PDF_Invoicing_UI::card_open( __( 'QR code', 'pdf-invoicing-for-woocommerce' ) );
+			echo '<div' . ( $qr_in_list ? ' data-show-for="custom_html"' . ( $is_html ? '' : ' hidden' ) : '' ) . '>';
+			echo $this->pro_row( $doc_id, 'qr', __( 'QR code', 'pdf-invoicing-for-woocommerce' ), __( 'Prints a QR code customers can scan.', 'pdf-invoicing-for-woocommerce' ), 'switch', array(), 'no' );
+			echo '</div>';
+			echo $this->pro_row(
+				$doc_id,
+				'qr_type',
+				__( 'QR code holds', 'pdf-invoicing-for-woocommerce' ),
+				__( 'Payment details need your IBAN in Your business and a euro order. Paid orders and credit notes get the order link.', 'pdf-invoicing-for-woocommerce' ),
+				'select',
+				array(
+					'payment' => __( 'Payment details (EPC / GiroCode) for unpaid orders', 'pdf-invoicing-for-woocommerce' ),
+					'link'    => __( 'Link to the order', 'pdf-invoicing-for-woocommerce' ),
+				),
+				'payment'
+			);
+			echo Alg_WC_PDF_Invoicing_UI::card_close();
 
 			// Page (both).
 			echo Alg_WC_PDF_Invoicing_UI::card_open( __( 'Page', 'pdf-invoicing-for-woocommerce' ) );
