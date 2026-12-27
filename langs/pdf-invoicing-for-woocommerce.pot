@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: PDF Invoices for WooCommerce Pro: Packing Slips, Credit Notes & E-Invoices 3.0.0\n"
+"Project-Id-Version: PDF Invoices for WooCommerce Pro: Packing Slips, Credit Notes & E-Invoices 3.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pdf-invoicing-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T13:47:58+00:00\n"
+"POT-Creation-Date: 2026-12-27T20:20:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pdf-invoicing-for-woocommerce\n"
@@ -66,7 +66,7 @@ msgstr ""
 
 #: includes/class-alg-wc-pdf-invoicing-admin.php:427
 #: includes/class-alg-wc-pdf-invoicing-admin.php:429
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1293
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1367
 msgid "View"
 msgstr ""
 
@@ -120,7 +120,7 @@ msgid "No documents are turned on."
 msgstr ""
 
 #: includes/class-alg-wc-pdf-invoicing-admin.php:537
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1605
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1699
 msgid "Document settings"
 msgstr ""
 
@@ -320,77 +320,77 @@ msgid "This archive was not found."
 msgstr ""
 
 #. Translators: %s: Refund ID.
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:256
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:285
 #, php-format
 msgid "Refund #%s was deleted: its credit note keeps its number and stays in the order."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:355
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:364
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:384
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:393
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:235
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2021
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2139
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:437
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:495
 msgid "VAT ID"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:356
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:151
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:180
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:181
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:385
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:153
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:221
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:222
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:483
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:412
 msgid "Credit note"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:357
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:386
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:227
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:458
 msgid "Number"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:358
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:387
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:228
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1284
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1358
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:456
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:459
 msgid "Date"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:359
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1284
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1675
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:388
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1358
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1769
 msgid "Order"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:360
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:389
 msgid "For invoice"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:362
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:391
 msgid "Customer"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:367
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:396
 msgid "Item"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:367
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:396
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:644
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:715
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:812
 msgid "Qty"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:368
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:397
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:239
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:645
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:716
 msgid "Price"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:368
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:391
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:397
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:420
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:240
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:648
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:687
@@ -398,7 +398,7 @@ msgstr ""
 msgid "Tax"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:369
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:398
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:244
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:650
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:690
@@ -409,48 +409,48 @@ msgid "Total"
 msgstr ""
 
 #. Translators: %s: Shipping method.
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:378
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:407
 #: includes/pro/class-alg-wc-pdf-invoicing-pro-einvoice.php:332
 #, php-format
 msgid "Shipping: %s"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:387
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:416
 #: includes/pro/class-alg-wc-pdf-invoicing-pro-einvoice.php:350
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:748
 msgid "Refund"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:390
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:419
 msgid "Total without tax"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:392
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:421
 msgid "Total refunded"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:394
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:423
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:526
 msgid "Reason"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:417
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:446
 msgid "This document was not found."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:423
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:452
 msgid "You cannot open this document."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:428
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:457
 msgid "This document could not be made."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:470
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:499
 msgid "Credit notes"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:488
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-credit-notes.php:517
 msgid "A credit note is made for every refund."
 msgstr ""
 
@@ -596,80 +596,96 @@ msgstr ""
 msgid "%1$s Order %2$s"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:152
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:188
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:189
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:154
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:229
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:230
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:484
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:413
 msgid "Proforma invoice"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:315
+#. translators: %s: document title.
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:174
+#, php-format
+msgid "%s added. One is made for every refund; you can also make one by hand from the order screen."
+msgstr ""
+
+#. translators: %s: document title.
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:177
+#, php-format
+msgid "%s added. It is made when an order is Pending payment or On hold, and by hand from the order screen. Change this below."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:194
+msgid "Automatic: every refund"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:361
 msgid "IBAN"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:315
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:361
 msgid "For the payment QR code and the e-invoices."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:316
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:362
 msgid "BIC"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:316
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:362
 msgid "Your bank code (SWIFT)."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:317
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:363
 msgid "Account holder"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:317
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:363
 msgid "Empty: your business name."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:318
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:364
 msgid "Payment due after (days)"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:318
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:364
 msgid "Due date in e-invoices of orders not paid yet."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:319
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:365
 msgid "Buyer reference field"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:319
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:365
 msgid "Order field (meta key) with the buyer reference, for example the Leitweg-ID of German public buyers. Empty: the order number."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:320
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:366
 msgid "VAT exemption note"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:320
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:366
 msgid "Only if you charge no VAT at all, for example as a small business. Used in e-invoices of orders without tax."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:323
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:369
 msgid "Bank details and e-invoices"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:340
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:349
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:386
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:395
 msgid "XML file rules"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:341
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:387
 msgid "XRechnung for buyers in Germany, Peppol for Belgium and the other Peppol countries."
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:345
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:391
 msgid "XRechnung 3.0"
 msgstr ""
 
-#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:346
+#: includes/pro/class-alg-wc-pdf-invoicing-pro-settings.php:392
 msgid "Peppol BIS Billing 3.0"
 msgstr ""
 
@@ -729,7 +745,7 @@ msgid "Enable"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:90
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1700
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1794
 msgid "Title"
 msgstr ""
 
@@ -742,7 +758,7 @@ msgid "Create"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:106
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1397
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1491
 msgid "Emails"
 msgstr ""
 
@@ -751,7 +767,7 @@ msgid "Email attachments."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:115
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1961
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2079
 msgid "Number format"
 msgstr ""
 
@@ -865,7 +881,7 @@ msgid "Enable header"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:262
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1837
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1955
 msgid "Header image"
 msgstr ""
 
@@ -898,13 +914,13 @@ msgid "Right"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:296
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1840
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1958
 msgid "Header title"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:305
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-general.php:177
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1841
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1959
 msgid "Header text"
 msgstr ""
 
@@ -921,12 +937,12 @@ msgid "Header line color"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:336
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1845
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1963
 msgid "Header font"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:345
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1846
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1964
 msgid "Header font size"
 msgstr ""
 
@@ -974,12 +990,12 @@ msgid "Footer line color"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:412
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1864
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1982
 msgid "Footer font"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:421
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1865
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1983
 msgid "Footer font size"
 msgstr ""
 
@@ -989,7 +1005,7 @@ msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:437
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-general.php:176
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1850
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1968
 msgid "HTML content"
 msgstr ""
 
@@ -1005,14 +1021,14 @@ msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:458
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:526
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1800
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1802
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1852
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1894
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1896
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1970
 msgid "Font"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:467
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1853
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1971
 msgid "Font size"
 msgstr ""
 
@@ -1026,7 +1042,7 @@ msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-doc.php:484
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-general.php:175
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1868
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1986
 msgid "HTML style"
 msgstr ""
 
@@ -1065,7 +1081,7 @@ msgid "Replaces double line breaks with paragraph elements, and all remaining li
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-general.php:33
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1439
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1533
 msgid "General"
 msgstr ""
 
@@ -1098,7 +1114,7 @@ msgid "Advanced Options"
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-general.php:93
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2100
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2218
 msgid "Shortcode prefix"
 msgstr ""
 
@@ -1127,7 +1143,7 @@ msgid "Use custom TCPDF config file."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-general.php:118
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2103
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2221
 msgid "TCPDF methods in HTML"
 msgstr ""
 
@@ -1202,7 +1218,7 @@ msgid "For the \"Bulk actions > View PDFs\" option."
 msgstr ""
 
 #: includes/settings/class-alg-wc-pdf-invoicing-settings-section.php:103
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:625
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:626
 msgid "Partially refunded order"
 msgstr ""
 
@@ -1261,7 +1277,7 @@ msgstr ""
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:82
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:175
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:180
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1053
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1127
 msgid "PDF Invoices"
 msgstr ""
 
@@ -1296,14 +1312,14 @@ msgid "Order date"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:231
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:551
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:552
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:94
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:472
 msgid "Payment method"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:232
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:552
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:553
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:95
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:475
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:523
@@ -1397,7 +1413,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:500
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:871
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:873
 msgid "Connect AI Credits"
 msgstr ""
 
@@ -1422,7 +1438,7 @@ msgid "Back to your previous look."
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:525
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1794
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1888
 msgid "Accent colour"
 msgstr ""
 
@@ -1439,12 +1455,12 @@ msgid "Default labels will be used after you click Save."
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:530
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:647
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:649
 msgid "Nothing missing was found. AI can miss things: check with your accountant."
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-ai.php:531
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:665
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:667
 msgid "Written by AI. These are things an invoice usually needs, not legal advice."
 msgstr ""
 
@@ -1456,94 +1472,94 @@ msgstr ""
 msgid "Picks a colour, font and layout from your logo and store name."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:568
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:570
 msgid "Labels"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:568
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:570
 msgid "Your own"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:569
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:571
 msgid "The words printed on this document. Translate them for customers who read another language, then check them and click Save."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:571
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1738
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:573
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1832
 msgid "Language"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:577
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:579
 msgid "Translate labels"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:578
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:580
 msgid "Use default labels"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:605
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:607
 msgid "Document title"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:606
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:554
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2023
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:608
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:555
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2141
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:99
 msgid "Footer text"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:624
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:627
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:626
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:629
 msgid "Check my invoice"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:625
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:627
 msgid "AI reads your latest invoice and your tax settings and lists what an invoice usually needs in your country, with the setting that fixes it. Customer names, addresses, emails and phone numbers are replaced before anything is sent."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:797
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:799
 msgid "Connect AI Credits first: an administrator connects this site on WPFactory > AI Credits. Nothing was sent."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:816
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:818
 msgid "The AI needed more room than this request allows, so nothing was charged. Try again."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:818
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1326
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1422
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:820
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1328
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1424
 msgid "The AI answer was empty, so nothing was charged. Try again."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:831
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:833
 msgid "WPFactory AI does not run PDF Invoices tasks yet. Nothing was charged. Please try again later."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:874
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:876
 msgid "Buy credits"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:884
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:886
 msgid "This page has expired. Reload it and try again."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:887
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1047
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2198
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:889
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1121
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2316
 msgid "You cannot use this screen."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1030
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1032
 msgid "The AI answer could not be used, so nothing was charged. Try again."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1057
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1344
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1441
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1059
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1346
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1443
 msgid "Document not found."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1365
+#: includes/v3/class-alg-wc-pdf-invoicing-ai.php:1367
 msgid "Choose a language first."
 msgstr ""
 
@@ -1553,7 +1569,7 @@ msgid "Custom document"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-engine.php:296
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1396
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1490
 msgid "Your documents"
 msgstr ""
 
@@ -1621,34 +1637,34 @@ msgid "Flat rate"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:107
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1190
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1264
 msgid "Overview"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:108
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1393
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1487
 msgid "Documents"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:109
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2043
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2161
 msgid "Your business"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:110
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2122
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2240
 msgid "Advanced"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:363
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1403
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1699
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1497
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1793
 #: includes/v3/class-alg-wc-pdf-invoicing-ui.php:206
 msgid "On"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:364
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1403
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1497
 #: includes/v3/class-alg-wc-pdf-invoicing-ui.php:206
 msgid "Off"
 msgstr ""
@@ -1670,8 +1686,8 @@ msgid "Preview of your unsaved changes"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:539
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1789
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2068
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1883
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2186
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:81
 msgid "Logo"
 msgstr ""
@@ -1704,282 +1720,287 @@ msgid "Product options (variations, add-ons)"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-screens.php:549
+#: includes/v3/class-alg-wc-pdf-invoicing-template.php:91
+msgid "Weight (packing slips)"
+msgstr ""
+
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:550
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:92
 msgid "Tax per line"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:550
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:551
 msgid "Tax by rate"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:553
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:554
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:96
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:529
 msgid "Customer note"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:555
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:556
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:100
 msgid "Page numbers"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:556
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:557
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:97
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:537
 msgid "Total in words"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:557
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:558
 msgid "Signature boxes"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:574
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:575
 msgid "DejaVu Sans (all languages)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:592
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:593
 msgid "By hand, from the order screen"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:593
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:594
 msgid "When an order is placed"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:594
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:595
 msgid "When the classic checkout finishes"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:595
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:596
 msgid "When the payment is complete"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:596
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:597
 msgid "When part of an order is refunded"
 msgstr ""
 
 #. translators: %s: order status, e.g. Completed.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:601
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:602
 #, php-format
 msgid "When the order becomes \"%s\""
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:621
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:625
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:622
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:626
 msgid "to the customer"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:621
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:622
 msgid "to you"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:704
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:705
 msgid "Custom HTML (advanced)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:717
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:718
 msgid "Never"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:718
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:719
 msgid "Every year on January 1"
 msgstr ""
 
 #. translators: 1: order number, 2: customer name, 3: date.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:954
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:991
 #, php-format
 msgid "Order %1$s, %2$s, %3$s"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:956
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:993
 msgid "Guest"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1055
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1129
 msgid "Pro"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1058
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1132
 msgid "PDF Invoices sections"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1168
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1242
 msgid "Save changes"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1191
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1265
 msgid "Your documents at a glance, and what is left to set up."
 msgstr ""
 
 #. translators: 1: document title, e.g. Invoice.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1205
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1279
 #, php-format
 msgid "%1$s made this month"
 msgid_plural "%1$s made this month"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1225
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1299
 msgid "Your business details"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1226
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1300
 msgid "Name and address come from your WooCommerce settings. Add your VAT ID and contact details."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1226
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1300
 msgid "Name, address and contact details for your documents."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1231
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1305
 msgid "Your logo"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1232
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1306
 msgid "Shown at the top of your documents."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1237
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1311
 msgid "Invoices are on"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1238
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1312
 msgid "Make invoices for your orders."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1243
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1317
 msgid "Invoice attached to emails"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1244
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1318
 msgid "Customers get the PDF with their order emails."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1249
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1323
 msgid "Customers can download it"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1250
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1324
 msgid "From My Account, or with a link in the email that also works for guests."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1255
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1329
 msgid "First invoice made"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1256
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1330
 msgid "Open an order and choose \"Make invoice\", or let it happen when an order changes status."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1263
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1337
 msgid "Set up"
 msgstr ""
 
 #. translators: 1: steps done, 2: all steps.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1266
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1340
 #, php-format
 msgid "%1$s of %2$s done"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1273
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1347
 msgid "Done"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1273
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1347
 msgid "Not done yet"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1280
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1354
 msgid "Recent documents"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1280
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1354
 msgid "All orders"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1282
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1356
 msgid "No documents yet."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1284
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1397
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1698
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1358
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1491
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1792
 msgid "Document"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1284
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1397
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1358
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1491
 msgid "Actions"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1304
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1378
 msgid "Your invoice"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1306
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1380
 msgid "Your latest order, as your customer sees it."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1307
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1381
 msgid "Invoice preview"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1309
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1670
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1383
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1764
 msgid "The preview shows here once you have an order."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1311
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1385
 msgid "Edit invoice"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1315
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1389
 msgid "More with Pro"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1319
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1393
 msgid "Credit notes for refunds"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1320
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1394
 msgid "Proforma invoices"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1321
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1395
 msgid "E-invoices: ZUGFeRD / Factur-X and XRechnung / UBL"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1322
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1396
 msgid "Payment QR code on the invoice"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1323
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1397
 msgid "Documents in the language of each order"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1368
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1442
 msgid "By hand only"
 msgstr ""
 
 #. translators: %s: list of order statuses or events.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1382
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1456
 #, php-format
 msgid "Automatic: %s"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1394
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1488
 msgid "Each document has its own look, numbering, emails and downloads."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1397
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1491
 msgid "Status"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1397
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1491
 msgid "Made"
 msgstr ""
 
 #. translators: %s: number of emails.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1406
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1500
 #, php-format
 msgid "%s email"
 msgid_plural "%s emails"
@@ -1987,643 +2008,660 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of emails.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1406
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1920
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1500
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2038
 msgid "None"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1407
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1501
 msgid "Edit"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1416
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1510
 msgid "Add a document"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1419
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1421
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1714
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1716
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1513
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1515
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1808
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1810
 msgid "Kind of document"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1420
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1514
 msgid "You can change everything after adding it."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1425
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1519
 msgid "Add document"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1440
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1768
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1772
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1534
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1862
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1866
 msgid "Template"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1441
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1535
 msgid "Emails and downloads"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1442
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1959
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1536
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2077
 msgid "Numbering"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1600
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1694
 msgid "All documents"
 msgstr ""
 
 #. translators: %s: order number.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1666
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1760
 #, php-format
 msgid "Order %s"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1668
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1762
 msgid "Preview"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1676
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1770
 msgid "Latest order"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1676
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1770
 msgid "Order to preview"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1677
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1771
 msgid "Show"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1679
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1773
 msgid "Document preview"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1680
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1774
 msgid "Shows your saved settings. With JavaScript on, it follows your changes before you save."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1682
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1776
 msgid "The preview is not available right now."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1699
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1793
 msgid "Off hides this document everywhere. Documents already made stay with their orders."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1700
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1794
 msgid "Shown on the order screen and to customers in My Account."
 msgstr ""
 
 #. translators: %s: document type.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1707
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1801
 #, php-format
 msgid "%s (Pro)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1715
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1809
 msgid "Sets the wording and the fields of the visual templates."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1723
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1817
 msgid "When to make it"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1723
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1817
 msgid "Making a document gives it the next number. Choose one or more moments."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1727
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1821
 msgid "Orders list"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1727
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1821
 msgid "Bulk actions on the orders list for many orders at once."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1731
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1825
 msgid "Open the PDFs of the selected orders"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1732
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1826
 msgid "Download the PDFs of the selected orders"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1742
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1836
 msgid "Language of each order"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1743
-msgid "Make the document in the language the customer used to order (WPML, Polylang, TranslatePress)."
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1837
+msgid "Make the document in the language the customer used to order (WPML, Polylang)."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1770
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1864
 msgid "Look"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1771
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1865
 msgid "A ready template with your logo, colour and fields, or your own HTML."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1786
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1880
 msgid "Logo, colour and font"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1790
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1884
 msgid "From Your business."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1790
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1884
 msgid "No logo yet. Add one in Your business."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1791
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1885
 msgid "Change"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1791
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1885
 msgid "Add logo"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1795
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1889
 msgid "Headings, lines and the table header."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1801
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1895
 msgid "DejaVu Sans prints every language, including Greek and Cyrillic letters."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1806
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1900
 msgid "What to show"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1809
-msgid "Payment QR code"
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1913
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1915
+msgid "QR code"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1809
-msgid "A QR code customers scan to pay by bank transfer (EPC / GiroCode)."
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1915
+msgid "Prints a QR code customers can scan."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1814
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1920
+msgid "QR code holds"
+msgstr ""
+
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1921
+msgid "Payment details need your IBAN in Your business and a euro order. Paid orders and credit notes get the order link."
+msgstr ""
+
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1924
+msgid "Payment details (EPC / GiroCode) for unpaid orders"
+msgstr ""
+
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1925
+msgid "Link to the order"
+msgstr ""
+
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1932
 msgid "Page"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1815
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1933
 msgid "Paper size"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1816
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1934
 msgid "Orientation"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1817
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1935
 msgid "Custom width (mm)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1817
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1818
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1935
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1936
 msgid "Only for the \"Custom\" paper size."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1818
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1936
 msgid "Custom height (mm)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1819
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1937
 msgid "Top margin (mm)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1820
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1938
 msgid "Left margin (mm)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1821
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1939
 msgid "Right margin (mm)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1822
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1940
 msgid "Right to left"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1822
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1940
 msgid "For Arabic, Hebrew and other right-to-left languages."
 msgstr ""
 
 #. translators: %s: uploads folder path.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1825
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1943
 #, php-format
 msgid "A file inside your uploads folder: %s"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1828
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1946
 msgid "Background image"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1829
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1947
 msgid "Image on top of the page"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1834
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1952
 msgid "You can use the document tags here, for example [order_number]."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1835
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1953
 msgid "Header"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1836
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1954
 msgid "Show the header"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1838
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1956
 msgid "Header image width (mm)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1838
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1956
 msgid "0 sets the width from the image."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1839
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1957
 msgid "Header image position"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1842
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1960
 msgid "Header text position"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1843
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1961
 msgid "Header text colour"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1844
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1962
 msgid "Header line colour"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1849
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1967
 msgid "Content"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1854
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1972
 msgid "Line colour"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1854
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1972
 msgid "For the [line] tag."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1857
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1975
 msgid "Footer"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1858
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1976
 msgid "Show the footer"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1859
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1977
 msgid "Footer HTML"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1859
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1977
 msgid "%page_num% and %total_pages% print the page numbers."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1860
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1978
 msgid "Footer height (mm)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1861
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1979
 msgid "Footer text position"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1862
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1980
 msgid "Footer text colour"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1863
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1981
 msgid "Footer line colour"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1868
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1986
 msgid "Applies to the content and the footer."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1869
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1987
 msgid "CSS"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1870
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1988
 msgid "Close open HTML tags"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1870
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1988
 msgid "Recommended. Stops one missing closing tag from breaking the layout."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1871
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1989
 msgid "Turn line breaks into paragraphs"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1871
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1989
 msgid "Empty lines start a new paragraph, single line breaks become <br>."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1893
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2011
 msgid "Document tags"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1911
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2029
 msgid "Attach to emails"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1911
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2029
 msgid "The PDF is attached once the document is made for the order."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1916
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2034
 msgid "E-invoice format"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1917
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2035
 msgid "Adds the machine-readable invoice for public offices and accounting software."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1921
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2039
 msgid "ZUGFeRD / Factur-X (inside the PDF)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1922
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2040
 msgid "XRechnung / UBL (XML file)"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1928
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2046
 msgid "Downloads for customers"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1929
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2047
 msgid "In My Account"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1929
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2047
 msgid "A download button next to the order in My Account > Orders."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1931
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2049
 msgid "For these order statuses"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1932
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2050
 msgid "Nothing ticked: any status."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1936
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1938
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2054
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2056
 msgid "Download link in emails"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1937
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2055
 msgid "A link in the order emails and on the order received page. Works for guests too, only for their own order."
 msgstr ""
 
 #. translators: the bracketed parts are shortcodes; keep them as they are.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1963
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2081
 #, php-format
-msgid "[doc_counter format=\"%06d\"] is the running number with 6 digits; [doc_formatted_date format=\"Y\"] adds the year."
+msgid "[doc_counter format=\"%06d\"] is the running number with 6 digits; [doc_formatted_date datetime_format=\"Y\"] adds the year."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1974
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2092
 msgid "Next number:"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1977
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2095
 msgid "Next running number"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1978
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2096
 msgid "Goes up by one with each document. A lower number than before can repeat numbers you already used."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1992
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2110
 msgid "Start again from 1"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1992
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2110
 msgid "Yearly is common with the year in the number format."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1994
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1996
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2112
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2114
 msgid "Keep issued documents unchanged"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:1995
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2113
 msgid "Stores each document and its number when it is made. Later changes to orders or settings do not change it; use \"Regenerate\" on the order to build it again."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2017
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2135
 msgid "Business name"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2017
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2135
 msgid "Empty: your site title."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2018
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2136
 msgid "Address"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2018
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2136
 msgid "Empty: the store address from WooCommerce > Settings."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2019
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2137
 msgid "Email"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2019
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2137
 msgid "Empty: the \"From\" address of your WooCommerce emails."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2020
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2138
 msgid "Phone"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2021
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2139
 msgid "Printed on invoices when filled in."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2022
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2140
 msgid "Registration number"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2022
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2140
 msgid "Company or trade register number, if you have one."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2023
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2141
 msgid "A short line at the bottom, for example bank details or a thank-you note."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2044
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2162
 msgid "Printed on your documents. Empty fields use your WooCommerce settings, shown in grey."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2047
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2165
 #: templates/v3/modern.php:57
 msgid "Details"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2070
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2188
 msgid "No logo yet."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2072
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2190
 msgid "Image ID from the Media Library"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2073
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2191
 msgid "Change logo"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2073
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2191
 msgid "Choose logo"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2074
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2192
 msgid "Remove logo"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2075
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2193
 msgid "PNG or JPG, about 600 pixels wide, works best."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2098
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2216
 msgid "PDF Invoices on"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2098
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2216
 msgid "Off stops making, attaching and showing documents. Your settings and documents stay."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2099
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2217
 msgid "Number of documents"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2099
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2217
 msgid "How many documents you have. Lowering it hides the last ones; their settings are kept."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2100
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2218
 msgid "Adds a prefix to every document tag, for example \"pdf_\" makes [pdf_order_number]. Use it when another plugin has tags with the same names. Your templates must use the new names."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2101
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2219
 msgid "Hide PHP notices while making PDFs"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2101
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2219
 msgid "Recommended. A notice in the output can break the PDF."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2102
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2220
 msgid "Use the plugin TCPDF config file"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2102
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2220
 msgid "The PDF library settings that come with this plugin. Turn off only to use your own TCPDF constants."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2103
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2221
 msgid "Lets templates call the allowed TCPDF methods below. Needs the config file above. Keep the list empty if templates print customer data."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2104
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2222
 msgid "Allowed TCPDF methods"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2104
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2222
 msgid "Method names between pipes, for example |write1DBarcode|write2DBarcode|."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2105
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2223
 msgid "Images from the uploads folder"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2105
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2223
 msgid "Image paths in templates start in your uploads folder."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2106
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2224
 msgid "Load TCPDF early"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2106
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2224
 msgid "Loads the PDF library before other plugins. Try it only when another plugin brings an older TCPDF."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2107
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2225
 msgid "Print with Print.js"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2107
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2225
 msgid "Print from the order screen without opening the PDF first."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2108
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2226
 msgid "Monospace font in the HTML editors"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2108
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2226
 msgid "Easier to read HTML and CSS."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2109
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2227
 msgid "Open bulk PDFs in a new tab"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2109
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2227
 msgid "For the bulk action that opens the PDFs of many orders."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2123
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2241
 msgid "Developer settings and the running numbers. Most stores never need to change these."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2126
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2244
 msgid "Developer settings"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2151
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2269
 msgid "Running numbers"
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2154
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2272
 msgid "The next running number of each document ([doc_counter]). A lower number than before can repeat numbers you already used."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2212
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2330
 msgid "Unknown screen."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2215
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2333
 msgid "Changes saved."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2266
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2384
 msgid "Unknown document."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2310
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2444
 msgid "Saved. The running number is now lower than before."
 msgstr ""
 
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2399
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2533
 msgid "Saved. A running number is now lower than before."
 msgstr ""
 
 #. translators: %s: document title.
-#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2429
+#: includes/v3/class-alg-wc-pdf-invoicing-screens.php:2563
 #, php-format
 msgid "%s added. It is made by hand from the order screen until you choose more below."
 msgstr ""
@@ -2638,10 +2676,6 @@ msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:84
 msgid "Business VAT ID and registration number"
-msgstr ""
-
-#: includes/v3/class-alg-wc-pdf-invoicing-template.php:91
-msgid "Weight (packing slips)"
 msgstr ""
 
 #: includes/v3/class-alg-wc-pdf-invoicing-template.php:93

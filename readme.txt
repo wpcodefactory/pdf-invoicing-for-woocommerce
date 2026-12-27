@@ -4,7 +4,7 @@ Tags: woocommerce, pdf, invoice, credit note, packing list
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -82,6 +82,20 @@ With "Keep issued documents unchanged" on, the PDF stays as it was made. Use "Re
 No. The AI helpers are optional, and nothing is sent until you connect.
 
 == Changelog ==
+
+= 3.0.1 - 27/12/2026 =
+* Fix - Number format help: the year tag is `[doc_formatted_date datetime_format="Y"]`, and the "Next number" example now matches the PDF.
+* Fix - `[refund_total]`, `[refund_reason]` and `[refund_nr]` outside `[each_refund]` print nothing instead of stopping the page.
+* Fix - `[page_break]` and `[checkbox]` now work inside `[if]`, `[each_item]`, `[each_refund]`, `[translate]` and `[paragraph]`.
+* Fix - `<tcpdf method="..." />` tags and `[page_break mode="tcpdf"]` work again for the methods in "Allowed TCPDF methods"; saving Custom HTML keeps them.
+* Fix - Yearly restart: the first document of a new year starts at 1 even when no document was made since turning it on, and the running number box shows 1.
+* Fix - Overview "made this month" counted only the 200 most recently changed orders.
+* Fix - Packing slip weight can be turned off.
+* Fix - Credit note made again (Pro): the credit note list uses the new file.
+* Fix - "Language of each order" help no longer names TranslatePress.
+* Fix - Adding a credit note or proforma (Pro) now says when it is made; the list shows "Automatic: every refund" for credit notes.
+* Fix - "Translate labels" is hidden for the Custom HTML look.
+* Tweak - QR code (Pro): one control per look, and a new "QR code holds" choice (payment details or order link).
 
 = 3.0.0 - 22/12/2026 =
 * New - New screens under WPFactory > PDF Invoices: Overview, Documents, Your business, Advanced. The old settings address takes you there.
