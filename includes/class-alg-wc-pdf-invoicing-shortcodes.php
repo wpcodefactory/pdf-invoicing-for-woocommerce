@@ -1361,14 +1361,15 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Shortcodes' ) ) :
 				/**
 				 * Order refund.
 				 */
+				// Refund tags print only inside [each_refund]; outside it there is no refund (empty, no PHP error).
 				case 'refund_nr':
-					return $this->return_prop( $this->order_refund_nr, $atts );
+					return ( isset( $this->order_refund_nr ) ? $this->return_prop( $this->order_refund_nr, $atts ) : '' );
 
 				case 'refund_total':
-					return $this->return_prop( $this->order_refund->get_total(), $atts );
+					return ( ! empty( $this->order_refund ) && is_object( $this->order_refund ) ? $this->return_prop( $this->order_refund->get_total(), $atts ) : '' );
 
 				case 'refund_reason':
-					return $this->return_prop( $this->order_refund->get_reason(), $atts );
+					return ( ! empty( $this->order_refund ) && is_object( $this->order_refund ) ? $this->return_prop( $this->order_refund->get_reason(), $atts ) : '' );
 
 			}
 		}

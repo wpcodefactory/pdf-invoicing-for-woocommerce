@@ -546,6 +546,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 					'customer_contact' => __( 'Customer email and phone', 'pdf-invoicing-for-woocommerce' ),
 					'sku'              => __( 'SKU', 'pdf-invoicing-for-woocommerce' ),
 					'item_meta'        => __( 'Product options (variations, add-ons)', 'pdf-invoicing-for-woocommerce' ),
+					'weight'           => __( 'Weight (packing slips)', 'pdf-invoicing-for-woocommerce' ),
 					'tax_column'       => __( 'Tax per line', 'pdf-invoicing-for-woocommerce' ),
 					'tax_breakdown'    => __( 'Tax by rate', 'pdf-invoicing-for-woocommerce' ),
 					'payment_method'   => __( 'Payment method', 'pdf-invoicing-for-woocommerce' ),
@@ -826,6 +827,42 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 					);
 				}
 			}
+			// Busy stores: a document made this month changed its order this month, so keep counting the older pages
+			// while their orders still changed this month (at most 5,000 orders, 200 at a time).
+			$page = 1;
+			while ( 200 === count( $orders ) && $page < 25 ) {
+				$last     = end( $orders );
+				$modified = ( $last && $last->get_date_modified() ) ? $last->get_date_modified()->getTimestamp() : 0;
+				if ( $modified < $start ) {
+					break;
+				}
+				++$page;
+				$orders = wc_get_orders(
+					array(
+						'limit'   => 200,
+						'paged'   => $page,
+						'orderby' => 'modified',
+						'order'   => 'DESC',
+						'type'    => 'shop_order',
+						'status'  => array_keys( wc_get_order_statuses() ),
+					)
+				);
+				foreach ( $orders as $order ) {
+					$data = $order->get_meta( '_alg_wc_pdf_invoicing_data' );
+					if ( ! is_array( $data ) ) {
+						continue;
+					}
+					foreach ( $data as $doc_id => $d ) {
+						if ( empty( $d ) || ! is_array( $d ) ) {
+							continue;
+						}
+						$out['any'][ $doc_id ] = true;
+						if ( isset( $d['date'] ) && (int) $d['date'] >= $start ) {
+							$out['month'][ $doc_id ] = ( isset( $out['month'][ $doc_id ] ) ? $out['month'][ $doc_id ] : 0 ) + 1;
+						}
+					}
+				}
+			}
 			usort(
 				$out['recent'],
 				function ( $a, $b ) {
@@ -992,9 +1029,14 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 			$out = preg_replace_callback(
 				'/\[(?:[a-z0-9_-]*?)(doc_counter|doc_formatted_date|current_time)([^\]]*)\]/',
 				function ( $m ) use ( $next ) {
+					// Same attributes the engine reads: `format` is a printf pattern, `datetime_format` a date format.
 					$fmt = '';
-					if ( preg_match( '/(?:datetime_format|format)\s*=\s*["\']([^"\']*)["\']/', $m[2], $f ) ) {
+					if ( preg_match( '/(?<![a-z_])format\s*=\s*["\']([^"\']*)["\']/', $m[2], $f ) ) {
 						$fmt = $f[1];
+					}
+					$dtf = '';
+					if ( preg_match( '/datetime_format\s*=\s*["\']([^"\']*)["\']/', $m[2], $f ) ) {
+						$dtf = $f[1];
 					}
 					if ( 'doc_counter' === $m[1] ) {
 						if ( '' === $fmt || false === strpos( $fmt, '%' ) ) {
@@ -1006,7 +1048,18 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 							return (string) $next;
 						}
 					}
-					return wp_date( '' !== $fmt ? $fmt : get_option( 'date_format' ) );
+					if ( 'current_time' === $m[1] ) {
+						return wp_date( '' !== $dtf ? $dtf : 'Y-m-d H:i:s' );
+					}
+					$date = wp_date( '' !== $dtf ? $dtf : 'Y-m-d' );
+					if ( '' === $fmt ) {
+						return $date;
+					}
+					try {
+						return sprintf( $fmt, $date );
+					} catch ( \Throwable $e ) {
+						return $date;
+					}
 				},
 				(string) $format
 			);
@@ -1014,12 +1067,33 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 		}
 
 		/**
-		 * Counter (next number) of a document, read fresh from the database.
+		 * Next running number the document will get (1 when a yearly restart is due), as the engine counts it.
+		 *
+		 * @version 3.0.1
+		 * @since   3.0.1
+		 *
+		 * @param int    $doc_id   Document.
+		 * @param array  $counters Counters option.
+		 * @param string $reset    "Start again from 1" value.
+		 *
+		 * @return int
+		 */
+		public static function shown_counter( $doc_id, $counters, $reset ) {
+			$key  = 'doc_' . (int) $doc_id;
+			$next = isset( $counters[ $key ] ) ? (int) $counters[ $key ] : 1;
+			if ( 'yearly' === $reset && isset( $counters[ $key . '_year' ] ) && (int) $counters[ $key . '_year' ] !== (int) wp_date( 'Y' ) ) {
+				$next = 1; // A new year: the next document starts again at 1.
+			}
+			return max( 1, $next );
+		}
+
+		/**
+		 * Counters option, optionally read fresh from the database.
 		 *
 		 * @version 3.0.0
 		 * @since   3.0.0
 		 *
-		 * @param bool $fresh Skip the object cache.
+		 * @param bool $fresh Read fresh.
 		 *
 		 * @return array
 		 */
@@ -1383,6 +1457,26 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 		}
 
 		/**
+		 * "Make it when" summary, which a document type can replace (Pro: credit notes are made for every refund).
+		 *
+		 * @version 3.0.1
+		 * @since   3.0.1
+		 *
+		 * @param int $doc_id Document.
+		 *
+		 * @return string
+		 */
+		protected function hooks_summary_text( $doc_id ) {
+			/**
+			 * "Make it when" summary of a document in the documents list.
+			 *
+			 * @param string $summary Summary.
+			 * @param int    $doc_id  Document.
+			 */
+			return (string) apply_filters( 'alg_wc_pdf_invoicing_hooks_summary', $this->hooks_summary( $doc_id ), $doc_id );
+		}
+
+		/**
 		 * Documents list.
 		 *
 		 * @version 3.0.0
@@ -1401,7 +1495,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 				$n   = count( array_filter( (array) $this->opt( $i, 'emails' ) ) );
 				echo '<tr><td><a href="' . esc_url( $url ) . '"><strong>' . esc_html( wp_strip_all_tags( $this->opt( $i, 'admin_title' ) ) ) . '</strong></a><span class="wpf-pdi-sub">' . esc_html( self::type_label( $this->opt( $i, 'type' ) ) ) . '</span></td>';
 				echo '<td>' . Alg_WC_PDF_Invoicing_UI::chip( $on ? __( 'On', 'pdf-invoicing-for-woocommerce' ) : __( 'Off', 'pdf-invoicing-for-woocommerce' ), $on ? 'ok' : '' ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				echo '<td>' . esc_html( $this->hooks_summary( $i ) ) . '</td>';
+				echo '<td>' . esc_html( $this->hooks_summary_text( $i ) ) . '</td>';
 				/* translators: %s: number of emails. */
 				echo '<td>' . esc_html( $n ? sprintf( _n( '%s email', '%s emails', $n, 'pdf-invoicing-for-woocommerce' ), number_format_i18n( $n ) ) : __( 'None', 'pdf-invoicing-for-woocommerce' ) ) . '</td>';
 				echo '<td class="wpf-pdi-row-actions"><a class="wpf-pdi-btn secondary" href="' . esc_url( $url ) . '">' . esc_html__( 'Edit', 'pdf-invoicing-for-woocommerce' ) . '</a></td></tr>';
@@ -1740,7 +1834,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 				$doc_id,
 				'language',
 				__( 'Language of each order', 'pdf-invoicing-for-woocommerce' ),
-				__( 'Make the document in the language the customer used to order (WPML, Polylang, TranslatePress).', 'pdf-invoicing-for-woocommerce' ),
+				__( 'Make the document in the language the customer used to order (WPML, Polylang).', 'pdf-invoicing-for-woocommerce' ),
 				'switch',
 				array(),
 				'no'
@@ -1954,13 +2048,13 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 		protected function panel_numbering( $doc_id, $fields ) {
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- UI helpers escape.
 			$counters = self::counters();
-			$next     = isset( $counters[ 'doc_' . $doc_id ] ) ? $counters[ 'doc_' . $doc_id ] : 1;
+			$next     = self::shown_counter( $doc_id, $counters, $this->opt( $doc_id, 'counter_reset' ) );
 			$format   = $this->opt( $doc_id, 'number_format' );
 			echo Alg_WC_PDF_Invoicing_UI::card_open( __( 'Numbering', 'pdf-invoicing-for-woocommerce' ) );
 			echo Alg_WC_PDF_Invoicing_UI::row(
 				__( 'Number format', 'pdf-invoicing-for-woocommerce' ),
 				/* translators: the bracketed parts are shortcodes; keep them as they are. */
-				__( '[doc_counter format="%06d"] is the running number with 6 digits; [doc_formatted_date format="Y"] adds the year.', 'pdf-invoicing-for-woocommerce' ),
+				__( '[doc_counter format="%06d"] is the running number with 6 digits; [doc_formatted_date datetime_format="Y"] adds the year.', 'pdf-invoicing-for-woocommerce' ),
 				Alg_WC_PDF_Invoicing_UI::input(
 					self::n( 'number_format' ),
 					$format,
@@ -2274,6 +2368,7 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 			$raw    = get_option( $option, false );
 			$stored = is_array( $raw ) ? $raw : array();
 			$values = $stored;
+			$was_reset = $this->opt( $doc_id, 'counter_reset' );
 			foreach ( $this->doc_fields( $doc_id ) as $key => $f ) {
 				$has = array_key_exists( $key, $posted );
 				if ( ! $has && ! ( 'multiselect' === $f['type'] && in_array( $key, $lists, true ) ) ) {
@@ -2302,8 +2397,23 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 			}
 
 			$lowered = false;
+			$before  = self::counters( true );
 			if ( isset( $_POST['counter'] ) ) {
-				$lowered = self::save_counters( array( 'doc_' . $doc_id => sanitize_text_field( wp_unslash( $_POST['counter'] ) ) ) );
+				$posted_counter = sanitize_text_field( wp_unslash( $_POST['counter'] ) );
+				// The box showed 1 because a new year starts the numbers again: an unchanged box changes nothing.
+				if ( (string) self::shown_counter( $doc_id, $before, $was_reset ) !== trim( $posted_counter ) ) {
+					$lowered = self::save_counters( array( 'doc_' . $doc_id => $posted_counter ) );
+				}
+			}
+			// Yearly restart turned on before any document was made: remember this year now, so the first document of
+			// next year starts at 1.
+			$reset = ( isset( $values['counter_reset'] ) ? $values['counter_reset'] : $was_reset );
+			if ( 'yearly' === $reset ) {
+				$counters = self::counters( true );
+				if ( ! isset( $counters[ 'doc_' . $doc_id . '_year' ] ) ) {
+					$counters[ 'doc_' . $doc_id . '_year' ] = (int) wp_date( 'Y' );
+					update_option( 'alg_wc_pdf_invoicing_counters', $counters );
+				}
 			}
 			// phpcs:enable WordPress.Security.NonceVerification.Missing
 			if ( $lowered ) {
@@ -2426,7 +2536,15 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_Screens' ) ) :
 			update_option( $option, $values );
 			update_option( 'alg_wc_pdf_invoicing_total_docs', $doc_id + 1 );
 			/* translators: %s: document title. */
-			self::set_flash( 'ok', sprintf( __( '%s added. It is made by hand from the order screen until you choose more below.', 'pdf-invoicing-for-woocommerce' ), $types[ $type ] ) );
+			$message = sprintf( __( '%s added. It is made by hand from the order screen until you choose more below.', 'pdf-invoicing-for-woocommerce' ), $types[ $type ] );
+			/**
+			 * Message shown after a document is added (Pro: credit notes and proformas are made on their own).
+			 *
+			 * @param string $message Message.
+			 * @param string $type    Document type.
+			 * @param string $title   Document title.
+			 */
+			self::set_flash( 'ok', (string) apply_filters( 'alg_wc_pdf_invoicing_doc_added_message', $message, $type, $types[ $type ] ) );
 			wp_safe_redirect( self::url( 'documents', array( 'doc' => $doc_id ) ) );
 			exit;
 		}

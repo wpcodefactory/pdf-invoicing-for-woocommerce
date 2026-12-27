@@ -564,7 +564,9 @@ if ( ! class_exists( 'Alg_WC_PDF_Invoicing_AI' ) ) :
 			$langs   = self::languages();
 			$current = substr( (string) get_locale(), 0, 2 );
 			$current = isset( $langs[ $current ] ) && 'en' !== $current ? $current : 'de';
-			echo '<details class="wpf-pdi-ai-tool wpf-pdi-ai-labels" data-pdi-ai-tool="translate"' . ( $has ? ' open' : '' ) . '>';
+			// Labels feed the ready looks only: hidden (and no credits spent) with Custom HTML.
+			$is_html = ( 'custom_html' === (string) self::doc_option( $doc_id, 'template', '' ) );
+			echo '<details class="wpf-pdi-ai-tool wpf-pdi-ai-labels" data-pdi-ai-tool="translate" data-show-for="visual"' . ( $is_html ? ' hidden' : '' ) . ( $has ? ' open' : '' ) . '>';
 			echo '<summary>' . esc_html__( 'Labels', 'pdf-invoicing-for-woocommerce' ) . ( $has ? ' <span class="wpf-pdi-chip">' . esc_html__( 'Your own', 'pdf-invoicing-for-woocommerce' ) . '</span>' : '' ) . '</summary>';
 			echo '<p class="wpf-pdi-mute">' . esc_html__( 'The words printed on this document. Translate them for customers who read another language, then check them and click Save.', 'pdf-invoicing-for-woocommerce' ) . '</p>';
 			echo '<div class="wpf-pdi-ai-row">';

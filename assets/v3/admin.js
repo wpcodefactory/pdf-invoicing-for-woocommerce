@@ -72,13 +72,20 @@
 		var next = parseInt($('#wpf-pdi-f-counter').val(), 10) || 1;
 		var fmt = $('#wpf-pdi-f-number_format').val() || '';
 		var out = fmt.replace(/\[(?:[a-z0-9_-]*?)(doc_counter|doc_formatted_date|current_time)([^\]]*)\]/g, function (all, tag, attrs) {
-			var m = /(?:datetime_format|format)\s*=\s*["']([^"']*)["']/.exec(attrs);
+			// Same attributes the engine reads: `format` is a printf pattern, `datetime_format` a date format.
+			var m = /(?:^|[^a-z_])format\s*=\s*["']([^"']*)["']/.exec(attrs);
 			var f = m ? m[1] : '';
+			var dm = /datetime_format\s*=\s*["']([^"']*)["']/.exec(attrs);
+			var dtf = dm ? dm[1] : '';
 			if ('doc_counter' === tag) {
 				var p = /%0?(\d*)d/.exec(f);
 				return p ? pad(next, parseInt(p[1] || '0', 10)) : String(next);
 			}
-			return dateFormat(f);
+			var date = dateFormat(dtf);
+			if ('current_time' === tag || '' === f) {
+				return date;
+			}
+			return -1 === f.indexOf('%') ? f : f.replace(/%s/g, date);
 		});
 		$out.text(out.replace(/<[^>]*>/g, ''));
 	}
